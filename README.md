@@ -1,0 +1,61 @@
+# GlobalMart Sales & Business Analytics Project
+
+> End-to-end analytics engineering project: raw retail data → cleaned &
+> validated data → normalized PostgreSQL database → 30+ business SQL
+> queries → Python KPI/EDA layer → interactive Power BI dashboard.
+
+**Status:** 🚧 In active development — built incrementally, step by step.
+
+---
+
+## Table of Contents
+- [Business Scenario](docs/business_scenario.md)
+- Architecture Overview *(coming in Step 4)*
+- Dataset *(coming in Step 2)*
+- Data Cleaning & Validation *(coming in Step 3)*
+- Database Schema (ERD) *(coming in Step 4)*
+- SQL Analysis *(coming in Step 6)*
+- Python EDA & KPIs *(coming in Step 7)*
+- Power BI Dashboard *(coming in Steps 8–9)*
+- Setup & Reproduction Instructions *(coming in Step 10)*
+- Key Business Insights & Recommendations *(coming in Step 10)*
+- Interview Talking Points *(coming in Step 10)*
+
+---
+
+## Tech Stack
+
+| Layer | Tools (all free) |
+|---|---|
+| Data Cleaning & Validation | Python, Pandas, NumPy, Pandera |
+| Database | PostgreSQL, SQLAlchemy |
+| Analysis | SQL (joins, CTEs, window functions), Python (Matplotlib, Plotly) |
+| Reporting | Excel (OpenPyXL), Power BI Desktop |
+| Engineering Practices | Git, GitHub, pytest, .env config management |
+
+## Project Structure
+
+```
+sales-analytics-portfolio/
+├── config/                # DB connection config helpers
+├── data/
+│   ├── raw/                # Original source data (untouched)
+│   ├── processed/          # Cleaned, analysis-ready data
+│   └── exports/             # KPI tables, Excel reports
+├── sql/
+│   ├── schema/              # DDL: table creation, constraints, indexes
+│   └── queries/             # 30+ business analysis queries
+├── python/
+│   ├── scripts/             # Production cleaning/loading/KPI modules
+│   ├── notebooks/           # EDA notebooks
+│   └── tests/                # pytest unit tests
+├── powerbi/                 # .pbix dashboard file
+├── docs/
+│   ├── business_scenario.md
+│   ├── architecture/         # Pipeline & ERD diagrams
+│   └── screenshots/           # Dashboard screenshots
+└── logs/                      # Pipeline run logs
+```
+
+*(This README will be fully expanded in the final project step with
+screenshots, architecture diagrams, setup instructions, and insights.)*

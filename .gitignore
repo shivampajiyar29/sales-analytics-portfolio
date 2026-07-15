@@ -1,0 +1,63 @@
+# =============================================================================
+# .gitignore — Sales & Business Analytics Portfolio Project
+# Purpose: Prevent committing secrets, large binaries, and machine-specific
+#          clutter to version control. This keeps the repo clean, secure,
+#          and reproducible for anyone who clones it.
+# =============================================================================
+
+# ---- Secrets & Environment Config ------------------------------------------
+# NEVER commit real database credentials. .env holds local secrets;
+# .env.example (tracked) shows the required variables with placeholder values.
+.env
+config/database.ini
+config/*.local.yml
+
+# ---- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+venv/
+.venv/
+env/
+
+# ---- Data files ---------------------------------------------------------
+# Raw/processed data can be large and is often licensed for redistribution
+# only under specific terms. We keep a small sample in data/raw for
+# reproducibility, but exclude bulk exports and DB dumps.
+data/processed/*.csv
+data/exports/*.xlsx
+data/exports/*.csv
+*.sqlite3
+*.db
+*.bak
+
+# Keep folder structure visible in Git even though contents are ignored
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/exports/.gitkeep
+
+# ---- Power BI -----------------------------------------------------------
+# .pbix files can be large; we track the final dashboard file only,
+# not temporary Power BI cache/lock files.
+~$*.pbix
+*.pbix.lock
+powerbi/cache/
+
+# ---- Logs -----------------------------------------------------------------
+logs/*.log
+!logs/.gitkeep
+
+# ---- OS / IDE clutter -----------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
+*.swp
+
+# ---- Jupyter ----------------------------------------------------------------
+*.ipynb_checkpoints

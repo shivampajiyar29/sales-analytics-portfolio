@@ -1,0 +1,47 @@
+# =============================================================================
+# requirements.txt — Sales & Business Analytics Portfolio Project
+#
+# Purpose: Pin exact library versions so this project runs identically on
+#          any machine ("works on my machine" is not acceptable in production).
+#
+# Setup:
+#     python -m venv venv
+#     source venv/bin/activate        # Windows: venv\Scripts\activate
+#     pip install -r requirements.txt
+#
+# All libraries below are 100% free and open-source (no paid tiers required).
+# =============================================================================
+
+# ---- Data manipulation -------------------------------------------------------
+pandas==2.2.2
+numpy==1.26.4
+
+# ---- Database connectivity ---------------------------------------------------
+SQLAlchemy==2.0.30
+psycopg2-binary==2.9.9      # PostgreSQL driver for SQLAlchemy
+
+# ---- Excel I/O ----------------------------------------------------------------
+openpyxl==3.1.2
+
+# ---- Visualization ------------------------------------------------------------
+matplotlib==3.8.4
+plotly==5.22.0
+seaborn==0.13.2              # complements matplotlib for statistical EDA plots
+
+# ---- Config & environment management -------------------------------------
+python-dotenv==1.0.1          # loads DB credentials from .env safely
+
+# ---- Data validation --------------------------------------------------------
+pandera==0.19.3               # schema/data-quality validation for cleaning pipeline
+
+# ---- Testing -----------------------------------------------------------------
+pytest==8.2.1
+pytest-cov==5.0.0             # test coverage reporting
+
+# ---- Code quality --------------------------------------------------------
+black==24.4.2                  # code formatter
+flake8==7.0.0                  # linter
+
+# ---- Jupyter (for EDA notebooks) ------------------------------------------
+jupyter==1.0.0
+ipykernel==6.29.4
