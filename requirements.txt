@@ -13,8 +13,12 @@
 # =============================================================================
 
 # ---- Data manipulation -------------------------------------------------------
-pandas==2.2.2
-numpy==1.26.4
+# NOTE: pinned to what was actually installed & tested against this project.
+# pandas 3.0 introduced real breaking changes (e.g. the string-dtype
+# migration) vs 2.x, so this pin matters more than usual -- don't
+# casually bump it without re-running the full test suite.
+pandas==3.0.2
+numpy==2.4.4
 
 # ---- Database connectivity ---------------------------------------------------
 SQLAlchemy==2.0.30
@@ -32,7 +36,7 @@ seaborn==0.13.2              # complements matplotlib for statistical EDA plots
 python-dotenv==1.0.1          # loads DB credentials from .env safely
 
 # ---- Data validation --------------------------------------------------------
-pandera==0.19.3               # schema/data-quality validation for cleaning pipeline
+pandera==0.32.1                # schema/data-quality validation for cleaning pipeline
 
 # ---- Testing -----------------------------------------------------------------
 pytest==8.2.1
