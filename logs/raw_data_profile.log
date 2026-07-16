@@ -1,0 +1,98 @@
+2026-07-16 07:06:45,562 | INFO | Loaded raw file: global_superstore_orders_raw.csv
+2026-07-16 07:06:45,562 | INFO | ======================================================================
+2026-07-16 07:06:45,563 | INFO | 1. SHAPE
+2026-07-16 07:06:45,563 | INFO | ======================================================================
+2026-07-16 07:06:45,563 | INFO | Rows: 51,290 | Columns: 24
+2026-07-16 07:06:45,563 | INFO | ======================================================================
+2026-07-16 07:06:45,563 | INFO | 2. COLUMNS & INFERRED DTYPES
+2026-07-16 07:06:45,563 | INFO | ======================================================================
+2026-07-16 07:06:45,563 | INFO |   Row ID               int64
+2026-07-16 07:06:45,563 | INFO |   Order ID             str
+2026-07-16 07:06:45,563 | INFO |   Order Date           str
+2026-07-16 07:06:45,563 | INFO |   Ship Date            str
+2026-07-16 07:06:45,563 | INFO |   Ship Mode            str
+2026-07-16 07:06:45,563 | INFO |   Customer ID          str
+2026-07-16 07:06:45,563 | INFO |   Customer Name        str
+2026-07-16 07:06:45,563 | INFO |   Segment              str
+2026-07-16 07:06:45,563 | INFO |   City                 str
+2026-07-16 07:06:45,563 | INFO |   State                str
+2026-07-16 07:06:45,563 | INFO |   Country              str
+2026-07-16 07:06:45,563 | INFO |   Postal Code          float64
+2026-07-16 07:06:45,563 | INFO |   Market               str
+2026-07-16 07:06:45,563 | INFO |   Region               str
+2026-07-16 07:06:45,563 | INFO |   Product ID           str
+2026-07-16 07:06:45,563 | INFO |   Category             str
+2026-07-16 07:06:45,563 | INFO |   Sub-Category         str
+2026-07-16 07:06:45,563 | INFO |   Product Name         str
+2026-07-16 07:06:45,563 | INFO |   Sales                float64
+2026-07-16 07:06:45,563 | INFO |   Quantity             int64
+2026-07-16 07:06:45,563 | INFO |   Discount             float64
+2026-07-16 07:06:45,563 | INFO |   Profit               float64
+2026-07-16 07:06:45,563 | INFO |   Shipping Cost        float64
+2026-07-16 07:06:45,563 | INFO |   Order Priority       str
+2026-07-16 07:06:45,563 | INFO | ======================================================================
+2026-07-16 07:06:45,563 | INFO | 3. MISSING VALUES
+2026-07-16 07:06:45,563 | INFO | ======================================================================
+2026-07-16 07:06:45,587 | INFO |   Postal Code          41,296 missing (80.51%)
+2026-07-16 07:06:45,587 | INFO | ======================================================================
+2026-07-16 07:06:45,587 | INFO | 4. DUPLICATES
+2026-07-16 07:06:45,587 | INFO | ======================================================================
+2026-07-16 07:06:45,667 | INFO | Fully duplicate rows: 0
+2026-07-16 07:06:45,668 | INFO | Duplicate 'Row ID' values: 0
+2026-07-16 07:06:45,668 | INFO | ======================================================================
+2026-07-16 07:06:45,668 | INFO | 5. NUMERIC COLUMN STATISTICS & OUTLIER FLAGS
+2026-07-16 07:06:45,668 | INFO | ======================================================================
+2026-07-16 07:06:45,671 | INFO | 
+  Column: Sales
+2026-07-16 07:06:45,672 | INFO |     min=0.44  max=22638.48  mean=246.49  median=85.05
+2026-07-16 07:06:45,672 | INFO |     IQR bounds: [-299.68, 581.50]  -> 5,655 statistical outliers (11.03% of rows)
+2026-07-16 07:06:45,675 | INFO | 
+  Column: Quantity
+2026-07-16 07:06:45,676 | INFO |     min=1.00  max=14.00  mean=3.48  median=3.00
+2026-07-16 07:06:45,676 | INFO |     IQR bounds: [-2.50, 9.50]  -> 877 statistical outliers (1.71% of rows)
+2026-07-16 07:06:45,679 | INFO | 
+  Column: Discount
+2026-07-16 07:06:45,680 | INFO |     min=0.00  max=0.85  mean=0.14  median=0.00
+2026-07-16 07:06:45,680 | INFO |     IQR bounds: [-0.30, 0.50]  -> 4,172 statistical outliers (8.13% of rows)
+2026-07-16 07:06:45,683 | INFO | 
+  Column: Profit
+2026-07-16 07:06:45,684 | INFO |     min=-6599.98  max=8399.98  mean=28.61  median=9.24
+2026-07-16 07:06:45,684 | INFO |     IQR bounds: [-55.22, 92.03]  -> 9,755 statistical outliers (19.02% of rows)
+2026-07-16 07:06:45,687 | INFO | 
+  Column: Shipping Cost
+2026-07-16 07:06:45,687 | INFO |     min=0.00  max=933.57  mean=26.38  median=7.79
+2026-07-16 07:06:45,687 | INFO |     IQR bounds: [-30.15, 57.21]  -> 5,909 statistical outliers (11.52% of rows)
+2026-07-16 07:06:45,687 | INFO | ======================================================================
+2026-07-16 07:06:45,687 | INFO | 6. CATEGORICAL COLUMN CARDINALITY
+2026-07-16 07:06:45,687 | INFO | ======================================================================
+2026-07-16 07:06:45,689 | INFO |   Ship Mode          4 unique values
+2026-07-16 07:06:45,692 | INFO |       -> ['First Class', 'Same Day', 'Second Class', 'Standard Class']
+2026-07-16 07:06:45,694 | INFO |   Segment            3 unique values
+2026-07-16 07:06:45,697 | INFO |       -> ['Consumer', 'Corporate', 'Home Office']
+2026-07-16 07:06:45,699 | INFO |   Country          147 unique values
+2026-07-16 07:06:45,701 | INFO |   Market             7 unique values
+2026-07-16 07:06:45,704 | INFO |       -> ['APAC', 'Africa', 'Canada', 'EMEA', 'EU', 'LATAM', 'US']
+2026-07-16 07:06:45,705 | INFO |   Region            13 unique values
+2026-07-16 07:06:45,707 | INFO |   Category           3 unique values
+2026-07-16 07:06:45,710 | INFO |       -> ['Furniture', 'Office Supplies', 'Technology']
+2026-07-16 07:06:45,712 | INFO |   Sub-Category      17 unique values
+2026-07-16 07:06:45,713 | INFO |   Order Priority     4 unique values
+2026-07-16 07:06:45,716 | INFO |       -> ['Critical', 'High', 'Low', 'Medium']
+2026-07-16 07:06:45,716 | INFO | ======================================================================
+2026-07-16 07:06:45,716 | INFO | 7. DATE COLUMNS
+2026-07-16 07:06:45,716 | INFO | ======================================================================
+2026-07-16 07:06:45,716 | INFO |   Order Date sample raw values: ['31-07-2012', '05-02-2013', '17-10-2013']
+2026-07-16 07:06:45,716 | INFO |   Ship Date sample raw values: ['31-07-2012', '07-02-2013', '18-10-2013']
+2026-07-16 07:06:45,848 | INFO |   Rows where Ship Date < Order Date (illogical): 0
+2026-07-16 07:06:45,848 | INFO |   Unparseable date values (both columns combined): 0
+2026-07-16 07:06:45,849 | INFO |   Order Date range: 2011-01-01 to 2014-12-31
+2026-07-16 07:06:45,849 | INFO | ======================================================================
+2026-07-16 07:06:45,849 | INFO | 8. BUSINESS LOGIC CHECKS
+2026-07-16 07:06:45,849 | INFO | ======================================================================
+2026-07-16 07:06:45,850 | INFO |   Rows with negative Sales: 0
+2026-07-16 07:06:45,850 | INFO |   Rows with Quantity <= 0: 0
+2026-07-16 07:06:45,850 | INFO |   Rows with Discount outside [0,1]: 0
+2026-07-16 07:06:45,851 | INFO |   Rows where |Profit| > 2x |Sales| (flag for review): 377
+2026-07-16 07:06:45,851 | INFO | ======================================================================
+2026-07-16 07:06:45,851 | INFO | Profiling complete. Full log saved to: /home/claude/sales-analytics-portfolio/logs/raw_data_profile.log
+2026-07-16 07:06:45,851 | INFO | ======================================================================

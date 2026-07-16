@@ -49,8 +49,12 @@ data/exports/*.csv
 powerbi/cache/
 
 # ---- Logs -----------------------------------------------------------------
+# Most logs are noisy/machine-specific and excluded. Exception: the raw
+# data profiling log is a meaningful artifact referenced by
+# docs/data_quality_report.md, so we track that one specific file.
 logs/*.log
 !logs/.gitkeep
+!logs/raw_data_profile.log
 
 # ---- OS / IDE clutter -----------------------------------------------------
 .DS_Store
