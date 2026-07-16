@@ -33,7 +33,7 @@ team (you) to:
 | **VP of Sales** | Which products and categories are underperforming? Where are we losing money on discounts? |
 | **Regional Sales Managers** | How is my region doing vs. others? Who are my top customers? |
 | **Marketing / Customer Team** | Who are our most valuable customers (CLV)? What's our repeat purchase rate? |
-| **Operations / Supply Chain** | What is our return rate, and which products/categories drive returns? |
+| **Operations / Logistics** | Which shipping modes are we relying on, and how does shipping cost eat into margins on lower-priced orders? |
 | **Finance** | What is Average Order Value? What is Year-over-Year growth by quarter? |
 
 ## Success Criteria (what this project needs to prove)
