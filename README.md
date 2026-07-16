@@ -13,7 +13,7 @@
 - Architecture Overview *(coming in Step 4)*
 - Dataset *(coming in Step 2)*
 - Data Cleaning & Validation *(coming in Step 3)*
-- Database Schema (ERD) *(coming in Step 4)*
+- Database Schema (ERD): Customers, Orders, Products, Regions *(coming in Step 4)*
 - SQL Analysis *(coming in Step 6)*
 - Python EDA & KPIs *(coming in Step 7)*
 - Power BI Dashboard *(coming in Steps 8–9)*

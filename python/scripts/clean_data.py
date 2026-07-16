@@ -19,10 +19,12 @@ Design principles
    documented expectations, the script fails loudly instead of
    silently saving bad data.
 4. No fabrication: this script cleans and standardizes REAL data. It
-   does not invent, impute, or guess values that aren't there.
-   (Synthetic Returns data is handled in a separate, clearly-labeled
-   script: generate_synthetic_returns.py -- see that file's docstring
-   for why it's kept separate.)
+   does not invent, impute, or guess values that aren't there. This
+   project does not include a Returns table -- the source dataset has
+   no real, reliably-joinable Returns data (see
+   docs/data_quality_report.md, Finding 8), and we chose not to
+   fabricate one. The schema and analysis are scoped to Orders,
+   Customers, Products, and Regions only.
 
 Usage
 -----

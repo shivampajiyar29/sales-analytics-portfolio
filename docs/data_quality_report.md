@@ -101,22 +101,27 @@ loss is explainable (high shipping cost on a low-margin item), which
 is a legitimate business reality worth surfacing in the dashboard
 (e.g., "which products lose money after shipping costs?").
 
-## Finding 8 — No Returns or Customers/Products reference tables in the raw source
+## Finding 8 — No Returns table exists in the raw source
 
 **Evidence:** The raw file is a single flat table of order line items.
 It does not include a separate Returns dataset with a compatible
 Order ID scheme (the publicly available Returns file for this
 dataset variant uses a different order ID format and cannot be
-reliably joined).
+reliably joined without risking silent mismatches or fabricated
+relationships).
+
 **Decision:** Customers, Products, and Regions dimension tables will
 be **derived** from the Orders table itself (a standard normalization
-step — see Step 4). For Returns, we will generate a clearly-documented
-synthetic supplement in Step 3, calibrated to the ~2.1% return rate
-reported for this same dataset elsewhere (1,079 of 51,290 orders in
-published references), and will label it explicitly as
-methodologically-generated (not sourced) in both the code comments
-and the final README, so this limitation is never misrepresented as
-real returns data.
+step — see Step 4). **Returns is excluded from this project's scope
+entirely.** An earlier version of this project generated a
+clearly-labeled synthetic Returns table to satisfy a "5-table schema"
+requirement; on review, we removed it. Labeling synthetic data
+clearly is better than mislabeling it, but *not including data that
+doesn't exist* is better still — a real analytics team does not
+invent a business process's data (returns behavior) it has no
+evidence for, even with disclosure. The project's schema and analysis
+are scoped to what the source data actually supports: order-level
+sales, profitability, customers, products, and regions.
 
 ---
 
@@ -127,6 +132,8 @@ real returns data.
 3. No deduplication logic needed, but add an automated check anyway.
 4. No outlier removal — outliers are flagged/visualized, not deleted.
 5. No sign/range corrections needed for Sales, Quantity, Discount.
-6. Generate a clearly-labeled synthetic Returns table at a
-   realistic ~2.1% rate for schema completeness.
-7. Normalize Customers, Products, Regions as derived dimension tables.
+6. Normalize Customers, Products, Regions as derived dimension tables.
+7. **Returns is out of scope.** No synthetic or estimated Returns data
+   is used anywhere in this project — the schema, SQL analysis, and
+   Power BI dashboard cover Orders, Customers, Products, and Regions
+   only, matching what the source data actually supports.
