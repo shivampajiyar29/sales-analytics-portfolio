@@ -13,7 +13,8 @@
 - [Architecture Overview](docs/architecture/pipeline_architecture.md)
 - [Data Quality Report](docs/data_quality_report.md) (raw data profiling & findings)
 - Data Cleaning & Validation — [`clean_data.py`](python/scripts/clean_data.py)
-- [Database Schema (ERD)](docs/architecture/erd.md) & [Data Dictionary](docs/data_dictionary.md)
+- [Database Schema (ERD)](docs/architecture/erd.md), [Data Dictionary](docs/data_dictionary.md) & [Schema Classification](docs/architecture/schema_classification.md)
+- ETL Loading — [`load_to_postgres.py`](python/scripts/load_to_postgres.py)
 - SQL Analysis *(coming in Step 6)*
 - Python EDA & KPIs *(coming in Step 7)*
 - Power BI Dashboard *(coming in Steps 8–9)*
