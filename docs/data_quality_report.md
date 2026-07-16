@@ -123,9 +123,38 @@ evidence for, even with disclosure. The project's schema and analysis
 are scoped to what the source data actually supports: order-level
 sales, profitability, customers, products, and regions.
 
----
+## Finding 9 — `product_id` is reused across genuinely different products
 
-## Summary: Decisions Carried Into Step 3 (Cleaning)
+**Evidence:** For 457 of 10,292 distinct `product_id` values (8.56% of
+all order line items), the same `product_id` maps to more than one
+distinct `product_name` — e.g. `FUR-BO-10000087` appears as both
+"Dania Classic Bookcase, Mobile" and "Sauder Corner Shelving, Pine."
+`category` and `sub_category` remain consistent per `product_id` (0
+violations), so the ID structure encodes category correctly, but not
+a unique product.
+**Decision:** `product_id` alone is **not safe to use as a natural
+primary key** for a Products dimension table if `product_name` is an
+attribute. We use a surrogate key (`product_key`) with a `UNIQUE`
+constraint on `(product_id, product_name)` instead, preserving both
+pieces of information without silently discarding or overwriting
+either. This is disclosed in the data dictionary, not hidden.
+
+## Finding 10 — Austria and Mongolia have inconsistent `market`/`region` values
+
+**Evidence:** 61 Austria rows and 36 Mongolia rows (97 total, 0.19% of
+all rows) are tagged with `market='EMEA'`, `region='EMEA'` — a
+generic/placeholder-looking value — while the remaining rows for
+those countries use the geographically correct classification
+(Austria → EU/Central; Mongolia → APAC/North Asia). This looks like a
+small, genuine data entry inconsistency in the source dataset, not a
+modeling choice on our part.
+**Decision:** Rather than "fix" this by guessing which classification
+is correct, our Regions dimension table's grain is the full observed
+combination `(country, state, city, region, market)` — so both
+versions are preserved as distinct, real rows rather than silently
+merged or corrected. This is called out here so it's never mistaken
+for a bug in our own pipeline if someone notices Austria appearing in
+two different geography rows in a query result.
 
 1. Parse dates with `%d-%m-%Y`.
 2. Leave `Postal Code` nullable; do not impute.
