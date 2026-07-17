@@ -21,6 +21,12 @@ functions, double window-function filtering, subquery thresholds),
 demonstrating how to read a PostgreSQL execution plan, not just write
 correct SQL.
 
+Plus: [query_catalog.md](query_catalog.md) — all 30 queries
+summarized in one table with difficulty level, SQL concepts,
+**measured** execution time (via
+[`benchmark_queries.py`](../../python/scripts/benchmark_queries.py)),
+and interview-level positioning.
+
 ## SQL Features Demonstrated (for reference — not how this is organized)
 
 Across the 30 queries: `JOIN` (all groups), `GROUP BY` + `HAVING`

@@ -15,7 +15,9 @@
 - Data Cleaning & Validation — [`clean_data.py`](python/scripts/clean_data.py)
 - [Database Schema (ERD)](docs/architecture/erd.md), [Data Dictionary](docs/data_dictionary.md) & [Schema Classification](docs/architecture/schema_classification.md)
 - ETL Loading — [`load_to_postgres.py`](python/scripts/load_to_postgres.py) & [ETL Documentation](docs/etl_documentation.md)
-- [SQL Analysis](docs/sql_analysis/README.md) — 30 queries organized by stakeholder, with `EXPLAIN ANALYZE` performance notes
+- [SQL Analysis](docs/sql_analysis/README.md) — 30 queries organized by stakeholder, with `EXPLAIN ANALYZE` performance notes and a [Query Catalog](docs/sql_analysis/query_catalog.md)
+- [Dashboard Mapping](docs/powerbi/dashboard_mapping.md) — every query mapped to a planned Power BI visual
+- [Business Recommendations](docs/business_recommendations.md) — prioritized, with expected impact
 - Python EDA & KPIs *(coming in Step 7)*
 - Power BI Dashboard *(coming in Steps 8–9)*
 - Setup & Reproduction Instructions *(coming in Step 10)*
