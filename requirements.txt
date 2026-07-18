@@ -25,12 +25,13 @@ SQLAlchemy==2.0.51
 psycopg2-binary==2.9.12      # PostgreSQL driver for SQLAlchemy
 
 # ---- Excel I/O ----------------------------------------------------------------
-openpyxl==3.1.2
+openpyxl==3.1.5
 
 # ---- Visualization ------------------------------------------------------------
-matplotlib==3.8.4
-plotly==5.22.0
-seaborn==0.13.2              # complements matplotlib for statistical EDA plots
+matplotlib==3.10.8
+plotly==6.9.0
+kaleido==1.3.0                # enables Plotly static (.png) image export
+seaborn==0.13.2               # complements matplotlib for statistical EDA plots
 
 # ---- Config & environment management -------------------------------------
 python-dotenv==1.0.1          # loads DB credentials from .env safely

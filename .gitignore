@@ -36,6 +36,14 @@ data/exports/*.csv
 *.db
 *.bak
 
+# Exception: chart exports ARE tracked. They're small (PNG ~50-75KB,
+# Plotly HTML ~9-40KB after switching to CDN-hosted plotly.js instead
+# of embedding it inline) and serve as portfolio evidence viewable
+# directly on GitHub without cloning and re-running the pipeline.
+!data/exports/charts/
+!data/exports/charts/*.png
+!data/exports/charts/*.html
+
 # Keep folder structure visible in Git even though contents are ignored
 !data/raw/.gitkeep
 !data/processed/.gitkeep

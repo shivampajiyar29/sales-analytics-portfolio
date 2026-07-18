@@ -18,7 +18,8 @@
 - [SQL Analysis](docs/sql_analysis/README.md) — 30 queries organized by stakeholder, with `EXPLAIN ANALYZE` performance notes and a [Query Catalog](docs/sql_analysis/query_catalog.md)
 - [Dashboard Mapping](docs/powerbi/dashboard_mapping.md) — every query mapped to a planned Power BI visual
 - [Business Recommendations](docs/business_recommendations.md) — prioritized, with expected impact
-- Python EDA & KPIs *(coming in Step 7)*
+- [KPI Dictionary](docs/kpi_dictionary.md), [Validation Report](docs/validation_report.md) & [Python Performance Report](docs/python_performance_report.md)
+- Python EDA & KPIs — [`calculate_kpis.py`](python/scripts/calculate_kpis.py) & [`eda_visualizations.py`](python/scripts/eda_visualizations.py) (see [Visualization Guidelines](docs/visualization_guidelines.md))
 - Power BI Dashboard *(coming in Steps 8–9)*
 - Setup & Reproduction Instructions *(coming in Step 10)*
 - Key Business Insights & Recommendations *(coming in Step 10)*

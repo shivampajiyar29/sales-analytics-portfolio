@@ -110,3 +110,23 @@ step in Step 8, not an afterthought.
   consistent between Page 1 and Page 4, so a user drilling from the
   executive view into product detail doesn't lose their filter
   context.
+
+---
+
+## Python EDA Prototypes (Step 7)
+
+The following charts have already been prototyped in Python
+(`python/scripts/eda_visualizations.py`) as a proof-of-concept for
+their Power BI counterparts above, and are viewable directly at
+`data/exports/charts/`:
+
+- `executive_quarterly_revenue_trend.png` → prototype for the EXEC-04 visual (Page 1/6)
+- `sales_discount_bracket_vs_margin.png` → prototype for SALES-02 (Page 2)
+- `customer_revenue_vs_margin_scatter.html` → prototype for CUSTOMER-05 (Page 5) — interactive, matches the exact quadrant framing planned for the Power BI scatter plot
+- `product_category_revenue_by_year.html` → prototype for EXEC-03 (Page 4)
+
+Cross-referencing a Python prototype against its planned Power BI
+visual is a deliberate validation step: if the Python chart shows a
+pattern that the Power BI visual (built later, independently, on the
+DAX model) doesn't reproduce, that's a signal to investigate the DAX
+measure — not just the initial finding.
