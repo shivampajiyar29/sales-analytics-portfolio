@@ -17,6 +17,7 @@
 - ETL Loading — [`load_to_postgres.py`](python/scripts/load_to_postgres.py) & [ETL Documentation](docs/etl_documentation.md)
 - [SQL Analysis](docs/sql_analysis/README.md) — 30 queries organized by stakeholder, with `EXPLAIN ANALYZE` performance notes and a [Query Catalog](docs/sql_analysis/query_catalog.md)
 - [Dashboard Mapping](docs/powerbi/dashboard_mapping.md) — every query mapped to a planned Power BI visual
+- [Dashboard Requirements](docs/dashboard_requirements.md), [Data Lineage](docs/data_lineage.md), [Metric Dependencies](docs/metric_dependencies.md), [Data Refresh Strategy](docs/data_refresh.md) & [DAX Validation Checklist](docs/dax_validation.md)
 - [Business Recommendations](docs/business_recommendations.md) — prioritized, with expected impact
 - [KPI Dictionary](docs/kpi_dictionary.md), [Validation Report](docs/validation_report.md) & [Python Performance Report](docs/python_performance_report.md)
 - Python EDA & KPIs — [`calculate_kpis.py`](python/scripts/calculate_kpis.py) & [`eda_visualizations.py`](python/scripts/eda_visualizations.py) (see [Visualization Guidelines](docs/visualization_guidelines.md))
