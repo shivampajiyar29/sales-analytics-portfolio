@@ -1,0 +1,102 @@
+// =============================================================================
+// derived_measures.dax -- Step 8, Part 3
+//
+// HOW TO USE: same process as base_measures.dax -- New Measure, paste one
+// expression at a time, set Format and Display Folder per the comments.
+//
+// PREREQUISITE: all 5 base measures from base_measures.dax must already be
+// built and validated (Step 8, Part 2) -- every measure below references
+// at least one of them by name ([Total Revenue], [Total Profit], etc.),
+// per the DAX best practice documented in docs/metric_dependencies.md:
+// derived measures reference other measures, they never re-aggregate raw
+// columns directly.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Format: Percentage, 0.00%  |  Display Folder: Profitability
+// Validates against dax_validation.md row 3: 11.61%
+// Uses DIVIDE() (not the / operator) so a zero-revenue filter context
+// returns BLANK() instead of an error -- see docs/metric_dependencies.md.
+// -----------------------------------------------------------------------------
+Profit Margin % = DIVIDE([Total Profit], [Total Revenue])
+
+
+// -----------------------------------------------------------------------------
+// Format: Currency, $#,##0.00  |  Display Folder: Revenue
+// Validates against dax_validation.md row 5: $504.99
+// -----------------------------------------------------------------------------
+Average Order Value = DIVIDE([Total Revenue], [Distinct Order Count])
+
+
+// -----------------------------------------------------------------------------
+// Format: Currency, $#,##0.00  |  Display Folder: Revenue \ Time Intelligence
+// No direct validation row (this is an intermediate measure feeding
+// YoY Revenue Growth % below) -- but sanity-check it manually: filtered to
+// 2013, this measure should equal [Total Revenue] filtered to 2012
+// ($2,677,439.91), since "prior year" of 2013 is 2012.
+//
+// REQUIRES: DateTable must already be marked as a Date table (Step 8, Part
+// 1, step 6) with orders[order_date] -> DateTable[Date] related. If this
+// measure returns BLANK() for every year, that marking step is the first
+// thing to check -- see docs/dax_validation.md's failure-mode list.
+// -----------------------------------------------------------------------------
+Prior Year Revenue = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('DateTable'[Date]))
+
+
+// -----------------------------------------------------------------------------
+// Format: Percentage, 0.00%;-0.00%  |  Display Folder: Revenue \ Time Intelligence
+// Validates against dax_validation.md rows 6-9:
+//   2012: +18.50%   2013: +27.20%   2014: +26.25%   2011: BLANK (not 0%)
+//
+// Row 9 is the important edge case: 2011 has no prior year in the dataset,
+// so [Prior Year Revenue] correctly returns BLANK() for 2011, and
+// DIVIDE(x, BLANK()) also returns BLANK() -- meaning this measure
+// automatically inherits the "undefined, not zero" behavior documented in
+// docs/kpi_dictionary.md WITHOUT any extra IF/ISBLANK() logic needed. This
+// is a good example of DIVIDE()'s blank-propagation behavior doing the
+// correct thing by default, rather than something that needs to be coded
+// around.
+// -----------------------------------------------------------------------------
+YoY Revenue Growth % = DIVIDE([Total Revenue] - [Prior Year Revenue], [Prior Year Revenue])
+
+
+// -----------------------------------------------------------------------------
+// Format: Whole number, #,##0  |  Display Folder: Customer
+// No single validation row on its own, but Repeat Customer Rate % below
+// (row 12) depends on this being correct: 1,580 repeat customers expected
+// (out of 1,590 total -- see docs/validation_report.md).
+//
+// HOW THIS WORKS (worth understanding, not just pasting): VALUES(customers
+// [customer_id]) returns the set of distinct customers in the current
+// filter context. FILTER() then keeps only those customers where
+// CALCULATE(DISTINCTCOUNT(orders[order_id])) -- evaluated ONE CUSTOMER AT A
+// TIME due to row context inside FILTER -- is greater than 1. This is a
+// genuine context transition: CALCULATE() converts the row context (one
+// customer at a time, from FILTER's iteration) into a filter context
+// (orders belonging to just that customer) before DISTINCTCOUNT runs. This
+// is precisely the kind of row-context/filter-context distinction flagged
+// as a common DAX pitfall in docs/dax_validation.md.
+// -----------------------------------------------------------------------------
+Repeat Customers =
+COUNTROWS(
+    FILTER(
+        VALUES(customers[customer_id]),
+        CALCULATE(DISTINCTCOUNT(orders[order_id])) > 1
+    )
+)
+
+
+// -----------------------------------------------------------------------------
+// Format: Decimal, 0.00  |  Display Folder: Customer
+// No direct validation row -- a supporting/contextual measure, not one of
+// the 5 core KPIs, but included since it's referenced in
+// docs/metric_dependencies.md's dependency graph.
+// -----------------------------------------------------------------------------
+Orders per Customer = DIVIDE([Distinct Order Count], [Total Customers])
+
+
+// -----------------------------------------------------------------------------
+// Format: Percentage, 0.00%  |  Display Folder: Customer
+// Validates against dax_validation.md row 12: 99.37%
+// -----------------------------------------------------------------------------
+Repeat Customer Rate % = DIVIDE([Repeat Customers], [Total Customers])

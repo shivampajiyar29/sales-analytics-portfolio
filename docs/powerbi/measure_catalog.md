@@ -26,15 +26,17 @@ DAX finalized in [`powerbi/dax/base_measures.dax`](../../powerbi/dax/base_measur
 
 ## Derived Measures
 
+DAX finalized in [`powerbi/dax/derived_measures.dax`](../../powerbi/dax/derived_measures.dax) — build/validate via [Step 8 Part 3 guide](step8_part3_derived_measures_guide.md).
+
 | Measure | DAX | Format String | Display Folder | Depends On | Status |
 |---|---|---|---|---|---|
-| `Profit Margin %` | `DIVIDE([Total Profit], [Total Revenue])` | `0.00%` | Profitability | `Total Profit`, `Total Revenue` | 📋 Planned |
-| `Average Order Value` | `DIVIDE([Total Revenue], [Distinct Order Count])` | `$#,##0.00` | Revenue | `Total Revenue`, `Distinct Order Count` | 📋 Planned |
-| `Prior Year Revenue` | `CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('DateTable'[Date]))` | `$#,##0.00` | Revenue \ Time Intelligence | `Total Revenue` | 📋 Planned |
-| `YoY Revenue Growth %` | `DIVIDE([Total Revenue] - [Prior Year Revenue], [Prior Year Revenue])` | `0.00%;-0.00%` | Revenue \ Time Intelligence | `Total Revenue`, `Prior Year Revenue` | 📋 Planned |
-| `Repeat Customers` | `COUNTROWS(FILTER(VALUES(customers[customer_id]), CALCULATE(DISTINCTCOUNT(orders[order_id])) > 1))` | `#,##0` | Customer | — (base measure using `FILTER`) | 📋 Planned |
-| `Orders per Customer` | `DIVIDE([Distinct Order Count], [Total Customers])` | `0.00` | Customer | `Distinct Order Count`, `Total Customers` | 📋 Planned |
-| `Repeat Customer Rate %` | `DIVIDE([Repeat Customers], [Total Customers])` | `0.00%` | Customer | `Repeat Customers`, `Total Customers` | 📋 Planned |
+| `Profit Margin %` | `DIVIDE([Total Profit], [Total Revenue])` | `0.00%` | Profitability | `Total Profit`, `Total Revenue` | 📝 Spec Finalized |
+| `Average Order Value` | `DIVIDE([Total Revenue], [Distinct Order Count])` | `$#,##0.00` | Revenue | `Total Revenue`, `Distinct Order Count` | 📝 Spec Finalized |
+| `Prior Year Revenue` | `CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('DateTable'[Date]))` | `$#,##0.00` | Revenue \ Time Intelligence | `Total Revenue` | 📝 Spec Finalized |
+| `YoY Revenue Growth %` | `DIVIDE([Total Revenue] - [Prior Year Revenue], [Prior Year Revenue])` | `0.00%;-0.00%` | Revenue \ Time Intelligence | `Total Revenue`, `Prior Year Revenue` | 📝 Spec Finalized |
+| `Repeat Customers` | `COUNTROWS(FILTER(VALUES(customers[customer_id]), CALCULATE(DISTINCTCOUNT(orders[order_id])) > 1))` | `#,##0` | Customer | — (base measure using `FILTER`) | 📝 Spec Finalized |
+| `Orders per Customer` | `DIVIDE([Distinct Order Count], [Total Customers])` | `0.00` | Customer | `Distinct Order Count`, `Total Customers` | 📝 Spec Finalized |
+| `Repeat Customer Rate %` | `DIVIDE([Repeat Customers], [Total Customers])` | `0.00%` | Customer | `Repeat Customers`, `Total Customers` | 📝 Spec Finalized |
 
 ## Dynamic Title Measures (text measures, not numeric)
 
