@@ -1,0 +1,67 @@
+// =============================================================================
+// base_measures.dax -- Step 8, Part 2
+//
+// HOW TO USE: In Power BI Desktop, select the `orders` table in the Fields
+// pane (or Model view) > Home tab > "New Measure" > paste ONE measure's DAX
+// expression (everything after "MeasureName =") into the formula bar > Enter.
+// Repeat for each of the 5 measures below. Then set each measure's Format
+// (Modeling tab > Format dropdown) and Display Folder (Properties pane)
+// exactly as noted in the comment above each measure.
+//
+// After building all 5, validate each against docs/dax_validation.md rows
+// 1, 2, 4, 11, 13 using a Card visual with NO filters applied, before
+// moving to derived_measures.dax (Part 3).
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Format: Currency, $#,##0.00  |  Display Folder: Revenue
+// Validates against dax_validation.md row 1: $12,642,507.25
+// -----------------------------------------------------------------------------
+Total Revenue = SUM(orders[sales])
+
+
+// -----------------------------------------------------------------------------
+// Format: Currency, $#,##0.00  |  Display Folder: Profitability
+// Validates against dax_validation.md row 2: $1,467,456.55
+// Note: profit is legitimately negative at the line-item level (loss-making
+// orders are real, not errors -- see docs/data_quality_report.md). This
+// measure must NOT have any filter or ABS() applied that would hide that.
+// -----------------------------------------------------------------------------
+Total Profit = SUM(orders[profit])
+
+
+// -----------------------------------------------------------------------------
+// Format: Whole number, #,##0  |  Display Folder: Volume
+// Validates against dax_validation.md row 4: 25,035
+// CRITICAL: must be DISTINCTCOUNT, not COUNTROWS(orders) or COUNT(orders[order_id]).
+// The orders table's grain is the LINE ITEM, not the whole order -- an order
+// with 3 products spans 3 rows. COUNTROWS would return the total row count
+// (51,290), silently inflating every measure built on top of this one
+// (Average Order Value especially -- see docs/kpi_dictionary.md).
+// -----------------------------------------------------------------------------
+Distinct Order Count = DISTINCTCOUNT(orders[order_id])
+
+
+// -----------------------------------------------------------------------------
+// Format: Whole number, #,##0  |  Display Folder: Customer
+// Validates against dax_validation.md row 11: 1,590
+// -----------------------------------------------------------------------------
+Total Customers = DISTINCTCOUNT(customers[customer_id])
+
+
+// -----------------------------------------------------------------------------
+// Format: Currency, $#,##0.00  |  Display Folder: Profitability
+// Validates against dax_validation.md row 13 (filtered to 2014): ~$793,211
+// Note: this is an ESTIMATE, not an exact reported figure -- the source data
+// has no separate "list price" field, so this backs into an implied
+// full-price value. This same disclosed methodology is used identically in
+// SQL (FIN-04) and Python (estimated_discount_cost()) -- see
+// docs/kpi_dictionary.md. Consider adding a tooltip or a text box near any
+// visual using this measure, explicitly labeling it an estimate, matching
+// the disclosure already present in sql_analysis/05_operations_finance_queries.md.
+// -----------------------------------------------------------------------------
+Estimated Discount Cost =
+SUMX(
+    FILTER(orders, orders[discount] > 0),
+    orders[sales] / (1 - orders[discount]) - orders[sales]
+)

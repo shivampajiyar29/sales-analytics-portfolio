@@ -7,18 +7,22 @@ This is a **living document**: the "Status" column is updated as each
 measure is actually built and validated across Step 8's Parts 2
 (base measures) and 3 (derived measures).
 
-**Status legend:** 📋 Planned · 🔨 Built · ✅ Validated (matches
-`docs/dax_validation.md`)
+**Status legend:** 📋 Planned · 📝 Spec Finalized (DAX written, ready
+to build — see linked guide) · 🔨 Built (unvalidated) · ✅ Validated
+(confirmed against `docs/dax_validation.md` in a real Power BI
+Desktop build)
 
 ## Base Measures
 
+DAX finalized in [`powerbi/dax/base_measures.dax`](../../powerbi/dax/base_measures.dax) — build/validate via [Step 8 Part 2 guide](step8_part2_base_measures_guide.md).
+
 | Measure | DAX | Format String | Display Folder | Status |
 |---|---|---|---|---|
-| `Total Revenue` | `SUM(orders[sales])` | `$#,##0.00` | Revenue | 📋 Planned |
-| `Total Profit` | `SUM(orders[profit])` | `$#,##0.00` | Profitability | 📋 Planned |
-| `Distinct Order Count` | `DISTINCTCOUNT(orders[order_id])` | `#,##0` | Volume | 📋 Planned |
-| `Total Customers` | `DISTINCTCOUNT(customers[customer_id])` | `#,##0` | Customer | 📋 Planned |
-| `Estimated Discount Cost` | `SUMX(FILTER(orders, orders[discount] > 0), orders[sales]/(1-orders[discount]) - orders[sales])` | `$#,##0.00` | Profitability | 📋 Planned |
+| `Total Revenue` | `SUM(orders[sales])` | `$#,##0.00` | Revenue | 📝 Spec Finalized |
+| `Total Profit` | `SUM(orders[profit])` | `$#,##0.00` | Profitability | 📝 Spec Finalized |
+| `Distinct Order Count` | `DISTINCTCOUNT(orders[order_id])` | `#,##0` | Volume | 📝 Spec Finalized |
+| `Total Customers` | `DISTINCTCOUNT(customers[customer_id])` | `#,##0` | Customer | 📝 Spec Finalized |
+| `Estimated Discount Cost` | `SUMX(FILTER(orders, orders[discount] > 0), orders[sales]/(1-orders[discount]) - orders[sales])` | `$#,##0.00` | Profitability | 📝 Spec Finalized |
 
 ## Derived Measures
 

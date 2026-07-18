@@ -21,7 +21,7 @@
 - [Business Recommendations](docs/business_recommendations.md) — prioritized, with expected impact
 - [KPI Dictionary](docs/kpi_dictionary.md), [Validation Report](docs/validation_report.md) & [Python Performance Report](docs/python_performance_report.md)
 - Python EDA & KPIs — [`calculate_kpis.py`](python/scripts/calculate_kpis.py) & [`eda_visualizations.py`](python/scripts/eda_visualizations.py) (see [Visualization Guidelines](docs/visualization_guidelines.md))
-- Power BI Dashboard *(in progress — Step 8, Part 1: [Data Model Build Guide](docs/powerbi/step8_part1_data_model_build_guide.md), [Relationships](docs/powerbi/data_model_relationships.md), [Measure Catalog](docs/powerbi/measure_catalog.md), [Model Best Practices](docs/powerbi/model_best_practices.md))*
+- Power BI Dashboard *(in progress — Step 8: [Part 1 Data Model](docs/powerbi/step8_part1_data_model_build_guide.md), [Part 2 Base Measures](docs/powerbi/step8_part2_base_measures_guide.md), [Relationships](docs/powerbi/data_model_relationships.md), [Measure Catalog](docs/powerbi/measure_catalog.md), [Model Best Practices](docs/powerbi/model_best_practices.md))*
 - Setup & Reproduction Instructions *(coming in Step 10)*
 - Key Business Insights & Recommendations *(coming in Step 10)*
 - Interview Talking Points *(coming in Step 10)*
