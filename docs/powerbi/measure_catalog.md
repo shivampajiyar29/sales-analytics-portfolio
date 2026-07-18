@@ -1,0 +1,74 @@
+# DAX Measure Catalog
+
+Every planned DAX measure for this project, in one place — the Power
+BI-specific counterpart to
+[`docs/sql_analysis/query_catalog.md`](../sql_analysis/query_catalog.md).
+This is a **living document**: the "Status" column is updated as each
+measure is actually built and validated across Step 8's Parts 2
+(base measures) and 3 (derived measures).
+
+**Status legend:** 📋 Planned · 🔨 Built · ✅ Validated (matches
+`docs/dax_validation.md`)
+
+## Base Measures
+
+| Measure | DAX | Format String | Display Folder | Status |
+|---|---|---|---|---|
+| `Total Revenue` | `SUM(orders[sales])` | `$#,##0.00` | Revenue | 📋 Planned |
+| `Total Profit` | `SUM(orders[profit])` | `$#,##0.00` | Profitability | 📋 Planned |
+| `Distinct Order Count` | `DISTINCTCOUNT(orders[order_id])` | `#,##0` | Volume | 📋 Planned |
+| `Total Customers` | `DISTINCTCOUNT(customers[customer_id])` | `#,##0` | Customer | 📋 Planned |
+| `Estimated Discount Cost` | `SUMX(FILTER(orders, orders[discount] > 0), orders[sales]/(1-orders[discount]) - orders[sales])` | `$#,##0.00` | Profitability | 📋 Planned |
+
+## Derived Measures
+
+| Measure | DAX | Format String | Display Folder | Depends On | Status |
+|---|---|---|---|---|---|
+| `Profit Margin %` | `DIVIDE([Total Profit], [Total Revenue])` | `0.00%` | Profitability | `Total Profit`, `Total Revenue` | 📋 Planned |
+| `Average Order Value` | `DIVIDE([Total Revenue], [Distinct Order Count])` | `$#,##0.00` | Revenue | `Total Revenue`, `Distinct Order Count` | 📋 Planned |
+| `Prior Year Revenue` | `CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('DateTable'[Date]))` | `$#,##0.00` | Revenue \ Time Intelligence | `Total Revenue` | 📋 Planned |
+| `YoY Revenue Growth %` | `DIVIDE([Total Revenue] - [Prior Year Revenue], [Prior Year Revenue])` | `0.00%;-0.00%` | Revenue \ Time Intelligence | `Total Revenue`, `Prior Year Revenue` | 📋 Planned |
+| `Repeat Customers` | `COUNTROWS(FILTER(VALUES(customers[customer_id]), CALCULATE(DISTINCTCOUNT(orders[order_id])) > 1))` | `#,##0` | Customer | — (base measure using `FILTER`) | 📋 Planned |
+| `Orders per Customer` | `DIVIDE([Distinct Order Count], [Total Customers])` | `0.00` | Customer | `Distinct Order Count`, `Total Customers` | 📋 Planned |
+| `Repeat Customer Rate %` | `DIVIDE([Repeat Customers], [Total Customers])` | `0.00%` | Customer | `Repeat Customers`, `Total Customers` | 📋 Planned |
+
+## Dynamic Title Measures (text measures, not numeric)
+
+| Measure | DAX | Used On | Status |
+|---|---|---|---|
+| `Executive Summary Title` | `"Revenue: " & FORMAT([Total Revenue], "$#,##0") & " | Margin: " & FORMAT([Profit Margin %], "0.0%")` | Page 1 title | 📋 Planned |
+| `Sales Analysis Title` | `"Discount Cost (Est.): " & FORMAT([Estimated Discount Cost], "$#,##0")` | Page 2 title | 📋 Planned |
+
+## Display Folder Organization
+
+Measures are grouped into display folders (Revenue, Profitability,
+Volume, Customer, and time-intelligence sub-folders) so the Fields
+pane in Power BI Desktop doesn't become a single unsorted list of 12+
+measures — a real usability concern once a model grows past a
+handful of measures, and a detail worth explicitly organizing rather
+than leaving to default alphabetical order.
+
+## Naming Convention
+
+- Measure names use **Title Case with spaces** (`Total Revenue`, not
+  `total_revenue` or `TotalRevenue`) — this is the Power BI/DAX
+  community convention, distinct from the `snake_case` used for
+  PostgreSQL columns (Step 4) and Python variables (Step 7).
+  Deliberately different conventions per tool, each following that
+  tool's own ecosystem norm, rather than forcing one style
+  everywhere.
+- Percentage measures are suffixed `%` in the name itself
+  (`Profit Margin %`), so its unit is unambiguous even before
+  checking the format string.
+
+## How This Catalog Is Used
+
+1. **Part 2** builds and validates the 5 Base Measures — status
+   updates to 🔨 then ✅ as each is built and checked against
+   `docs/dax_validation.md`.
+2. **Part 3** builds and validates the 7 Derived Measures + 2 dynamic
+   title measures the same way.
+3. **Step 9** (dashboard pages) references this catalog directly —
+   no page should introduce a new ad-hoc measure not listed here
+   without first adding it to this catalog, keeping the measure list
+   and the dashboard's actual needs in sync.
