@@ -1,0 +1,44 @@
+// =============================================================================
+// date_table.dax -- DAX calculated table for the Date dimension
+//
+// HOW TO USE: In Power BI Desktop, Modeling tab > New Table, paste this
+// entire expression in the formula bar.
+//
+// WHY A CALCULATED TABLE (not a 5th Power Query import): this table doesn't
+// come from PostgreSQL -- it's generated entirely within Power BI, spanning
+// exactly the range orders[order_date] actually covers (2011-2014, confirmed
+// in docs/data_quality_report.md). This is the standard, correct pattern for
+// a Power BI Date dimension -- see docs/metric_dependencies.md for exactly
+// why time-intelligence DAX functions require this rather than working
+// directly against orders[order_date].
+// =============================================================================
+
+DateTable =
+ADDCOLUMNS(
+    CALENDAR(DATE(2011,1,1), DATE(2014,12,31)),
+    "Year", YEAR([Date]),
+    "Quarter", "Q" & FORMAT([Date], "Q"),
+    "QuarterNum", QUARTER([Date]),
+    "MonthNum", MONTH([Date]),
+    "MonthName", FORMAT([Date], "MMMM"),
+    "MonthShort", FORMAT([Date], "MMM"),
+    "YearMonth", FORMAT([Date], "YYYY-MM"),
+    "YearQuarter", YEAR([Date]) & "-Q" & FORMAT([Date], "Q")
+)
+
+// -----------------------------------------------------------------------------
+// AFTER creating this table, two critical manual steps in the Power BI UI
+// (cannot be scripted -- must be done by hand):
+//
+// 1. Select the DateTable table in Model view > "Mark as Date Table" >
+//    choose [Date] as the date column. Without this step, SAMEPERIODLASTYEAR
+//    and other time-intelligence functions will silently produce wrong or
+//    blank results rather than an obvious error -- see
+//    docs/dax_validation.md, "Common DAX-Specific Failure Modes."
+//
+// 2. Create a relationship: orders[order_date] (many) -> DateTable[Date]
+//    (one). Verify the relationship's cross-filter direction is "Single"
+//    (the default), not "Both" -- see docs/metric_dependencies.md for why
+//    an incorrect relationship direction is a common source of silently
+//    inflated totals.
+// -----------------------------------------------------------------------------
