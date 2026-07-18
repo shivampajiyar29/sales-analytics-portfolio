@@ -1,0 +1,70 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Page title band -->
+  <rect x="0" y="0" width="1280" height="60" fill="#4C72B0"/>
+  <text x="20" y="38" font-size="22" fill="white" font-weight="bold">Executive Summary</text>
+  <text x="900" y="38" font-size="14" fill="white">[Dynamic Title Measure: Revenue: $X | Margin: X%]</text>
+
+  <!-- Slicer row -->
+  <rect x="0" y="60" width="1280" height="50" fill="#F5F5F5" stroke="#E0E0E0"/>
+  <rect x="20" y="72" width="140" height="26" fill="white" stroke="#4C72B0"/>
+  <text x="30" y="90" font-size="12">Year Slicer</text>
+  <rect x="180" y="72" width="140" height="26" fill="white" stroke="#4C72B0"/>
+  <text x="190" y="90" font-size="12">Market Slicer</text>
+  <rect x="340" y="72" width="140" height="26" fill="white" stroke="#4C72B0"/>
+  <text x="350" y="90" font-size="12">Category Slicer</text>
+
+  <!-- KPI Cards row -->
+  <g>
+    <rect x="20" y="130" width="290" height="90" fill="#EDF1F8" stroke="#4C72B0" stroke-width="2"/>
+    <text x="35" y="155" font-size="13" fill="#555">TOTAL REVENUE</text>
+    <text x="35" y="195" font-size="26" fill="#4C72B0" font-weight="bold">$12.64M</text>
+
+    <rect x="325" y="130" width="290" height="90" fill="#EDF1F8" stroke="#4C72B0" stroke-width="2"/>
+    <text x="340" y="155" font-size="13" fill="#555">TOTAL PROFIT</text>
+    <text x="340" y="195" font-size="26" fill="#2E7D32" font-weight="bold">$1.47M</text>
+
+    <rect x="630" y="130" width="290" height="90" fill="#EDF1F8" stroke="#4C72B0" stroke-width="2"/>
+    <text x="645" y="155" font-size="13" fill="#555">PROFIT MARGIN %</text>
+    <text x="645" y="195" font-size="26" fill="#2E7D32" font-weight="bold">11.61%</text>
+
+    <rect x="935" y="130" width="325" height="90" fill="#EDF1F8" stroke="#4C72B0" stroke-width="2"/>
+    <text x="950" y="155" font-size="13" fill="#555">AVG ORDER VALUE</text>
+    <text x="950" y="195" font-size="26" fill="#4C72B0" font-weight="bold">$504.99</text>
+  </g>
+
+  <!-- YoY Revenue line+column combo chart -->
+  <rect x="20" y="240" width="610" height="240" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="35" y="265" font-size="14" font-weight="bold">YoY Revenue Growth (EXEC-02)</text>
+  <polyline points="60,440 200,410 340,370 480,340 590,320" fill="none" stroke="#4C72B0" stroke-width="3"/>
+  <rect x="45" y="420" width="30" height="40" fill="#DD8452"/>
+  <rect x="185" y="395" width="30" height="65" fill="#DD8452"/>
+  <rect x="325" y="360" width="30" height="100" fill="#DD8452"/>
+  <rect x="465" y="330" width="30" height="130" fill="#DD8452"/>
+  <text x="35" y="475" font-size="11" fill="#777">Line = Revenue | Bars = YoY Growth %</text>
+
+  <!-- Donut chart: market contribution -->
+  <rect x="650" y="240" width="610" height="240" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="665" y="265" font-size="14" font-weight="bold">Market Contribution to Revenue (EXEC-06)</text>
+  <circle cx="850" cy="365" r="75" fill="none" stroke="#4C72B0" stroke-width="30" stroke-dasharray="141 500"/>
+  <circle cx="850" cy="365" r="75" fill="none" stroke="#DD8452" stroke-width="30" stroke-dasharray="116 500" stroke-dashoffset="-141"/>
+  <circle cx="850" cy="365" r="75" fill="none" stroke="#55A868" stroke-width="30" stroke-dasharray="90 500" stroke-dashoffset="-257"/>
+  <text x="1020" y="330" font-size="11">■ APAC 28.4%</text>
+  <text x="1020" y="350" font-size="11">■ EU 23.2%</text>
+  <text x="1020" y="370" font-size="11">■ US 18.2%</text>
+  <text x="1020" y="390" font-size="11">■ Others...</text>
+
+  <!-- Bottom bar chart: sub-category margin -->
+  <rect x="20" y="495" width="1240" height="205" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="35" y="518" font-size="14" font-weight="bold">Best &amp; Worst Sub-Categories by Margin (EXEC-05) — Drill-through to Product Analysis</text>
+  <rect x="60" y="535" width="900" height="18" fill="#2E7D32"/>
+  <text x="970" y="549" font-size="11">Paper +24.2%</text>
+  <rect x="60" y="560" width="760" height="18" fill="#2E7D32"/>
+  <text x="830" y="574" font-size="11">Labels +20.5%</text>
+  <rect x="60" y="585" width="640" height="18" fill="#2E7D32"/>
+  <rect x="60" y="610" width="350" height="18" fill="#2E7D32"/>
+  <rect x="60" y="635" width="310" height="18" fill="#C62828"/>
+  <text x="380" y="649" font-size="11">Tables −8.5%</text>
+  <line x1="60" y1="530" x2="60" y2="660" stroke="#333" stroke-width="1"/>
+</svg>

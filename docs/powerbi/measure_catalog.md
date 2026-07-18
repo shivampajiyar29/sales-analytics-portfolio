@@ -42,8 +42,14 @@ DAX finalized in [`powerbi/dax/derived_measures.dax`](../../powerbi/dax/derived_
 
 | Measure | DAX | Used On | Status |
 |---|---|---|---|
-| `Executive Summary Title` | `"Revenue: " & FORMAT([Total Revenue], "$#,##0") & " | Margin: " & FORMAT([Profit Margin %], "0.0%")` | Page 1 title | 📋 Planned |
+| `Executive Summary Title` | `"Revenue: " & FORMAT([Total Revenue], "$#,##0") & " | Margin: " & FORMAT([Profit Margin %], "0.0%")` | Page 1 title | 📝 Spec Finalized — see `pages/page1_executive_summary.md` |
 | `Sales Analysis Title` | `"Discount Cost (Est.): " & FORMAT([Estimated Discount Cost], "$#,##0")` | Page 2 title | 📋 Planned |
+
+## Tooltip-Specific Measures
+
+| Measure | DAX | Used On | Status |
+|---|---|---|---|
+| `Market % of Total` | `DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALL(regions[market])))` | Page 1, Market donut tooltip | 📝 Spec Finalized — see `pages/page1_executive_summary.md` |
 
 ## Display Folder Organization
 

@@ -1,0 +1,34 @@
+<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <rect width="360" height="640" fill="#FFFFFF" stroke="#999" stroke-width="3"/>
+
+  <rect x="0" y="0" width="360" height="40" fill="#4C72B0"/>
+  <text x="10" y="26" font-size="14" fill="white" font-weight="bold">Executive Summary</text>
+
+  <!-- Stacked KPI cards -->
+  <rect x="10" y="50" width="340" height="55" fill="#EDF1F8" stroke="#4C72B0" stroke-width="2"/>
+  <text x="20" y="68" font-size="10" fill="#555">TOTAL REVENUE</text>
+  <text x="20" y="93" font-size="18" fill="#4C72B0" font-weight="bold">$12.64M</text>
+
+  <rect x="10" y="112" width="340" height="55" fill="#EDF1F8" stroke="#4C72B0" stroke-width="2"/>
+  <text x="20" y="130" font-size="10" fill="#555">PROFIT MARGIN %</text>
+  <text x="20" y="155" font-size="18" fill="#2E7D32" font-weight="bold">11.61%</text>
+
+  <rect x="10" y="174" width="340" height="55" fill="#EDF1F8" stroke="#4C72B0" stroke-width="2"/>
+  <text x="20" y="192" font-size="10" fill="#555">AVG ORDER VALUE</text>
+  <text x="20" y="217" font-size="18" fill="#4C72B0" font-weight="bold">$504.99</text>
+
+  <!-- YoY trend, full width, reduced height -->
+  <rect x="10" y="240" width="340" height="150" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="20" y="258" font-size="11" font-weight="bold">YoY Revenue Growth</text>
+  <polyline points="30,370 110,350 190,325 270,305 330,290" fill="none" stroke="#4C72B0" stroke-width="3"/>
+
+  <!-- Sub-category bar chart, full width -->
+  <rect x="10" y="400" width="340" height="220" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="20" y="418" font-size="11" font-weight="bold">Best &amp; Worst Sub-Categories</text>
+  <rect x="30" y="435" width="230" height="14" fill="#2E7D32"/>
+  <rect x="30" y="455" width="190" height="14" fill="#2E7D32"/>
+  <rect x="30" y="475" width="150" height="14" fill="#2E7D32"/>
+  <rect x="30" y="495" width="90" height="14" fill="#C62828"/>
+  <text x="10" y="530" font-size="9" fill="#777">Donut chart (Market Contribution)</text>
+  <text x="10" y="545" font-size="9" fill="#777">DROPPED on mobile -- see rationale below</text>
+</svg>
