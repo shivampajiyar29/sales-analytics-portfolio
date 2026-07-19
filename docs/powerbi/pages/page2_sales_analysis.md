@@ -1,5 +1,36 @@
 # Page 2: Sales Analysis — Specification
 
+## Business Summary
+
+**Business Question:** Which products, discounts, and shipping
+choices most influence sales performance?
+
+**Key Findings:**
+- Higher discounts increase order volume but reduce profitability
+  beyond an optimal threshold — margin turns negative above 20%
+  discount, and the 30%+ bracket runs a −51.27% margin (SALES-02).
+- Ship mode is primarily a cost/logistics lever, not a revenue
+  driver — Standard Class carries the most revenue simply because
+  it's the most-used mode, while shipping *cost* as a share of
+  revenue varies far more by mode (8.11% Standard vs. 17.38% Same
+  Day, SALES-03) than mode varies revenue itself. Product mix
+  (Technology vs. Furniture vs. Office Supplies, EXEC-03) is the
+  larger driver of revenue differences.
+- Top products generate a disproportionate share of revenue: **the
+  top 10% of products (378 of 3,788) account for 50.73% of total
+  revenue** (verified directly against the database — not an
+  assumed Pareto split) — this concentration is exactly why the
+  Top/Bottom Products table below matters for inventory focus.
+
+**Business Recommendation:** Maintain discounts within the profitable
+range (below ~20%), prioritize inventory and promotional focus on the
+top-decile products driving half of all revenue, and treat deep
+discounting as a lever to use sparingly rather than a default sales
+tactic. This aligns with `business_recommendations.md`,
+Recommendations #1 and #4.
+
+---
+
 **Wireframe:** [`page2_sales_analysis.svg`](../wireframes/page2_sales_analysis.svg) · **Mobile:** [`page2_sales_analysis_mobile.svg`](../wireframes/page2_sales_analysis_mobile.svg)
 
 **Design note:** kept deliberately leaner than Page 1 — 4 visuals,
@@ -9,15 +40,6 @@ this page entirely: Step 6 found priority has almost no effect on
 margin, and a null finding doesn't earn space on a page built to
 drive action. It's still fully documented in
 `sql_analysis/02_sales_queries.md` for anyone who wants it.
-
-## Business Framing (why this page exists)
-
-This page answers the VP of Sales's core question from
-`business_scenario.md`: *"where are we losing money on discounting?"*
-Every visual here supports **Recommendation #1**
-(`business_recommendations.md`) — capping discounts at 20% — the
-single highest-impact, lowest-effort finding in the entire project
-(~$793K/year recoverable).
 
 ## 1. Layout
 
