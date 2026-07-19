@@ -50,6 +50,7 @@ DAX finalized in [`powerbi/dax/derived_measures.dax`](../../powerbi/dax/derived_
 | Measure | DAX | Used On | Status |
 |---|---|---|---|
 | `Shipping Cost % of Revenue` | `DIVIDE(SUM(orders[shipping_cost]), [Total Revenue])` | Page 2, Shipping Cost chart | 📝 Spec Finalized — see `pages/page2_sales_analysis.md` |
+| `Company Avg Margin` | `CALCULATE([Profit Margin %], ALL(regions))` | Page 3, Region Margin reference line | 📝 Spec Finalized — see `pages/page3_regional_analysis.md` |
 
 ## Tooltip-Specific Measures
 

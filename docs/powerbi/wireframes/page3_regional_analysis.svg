@@ -1,0 +1,52 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <rect x="0" y="0" width="1280" height="60" fill="#4C72B0"/>
+  <text x="20" y="38" font-size="22" fill="white" font-weight="bold">Regional Analysis</text>
+  <text x="880" y="38" font-size="14" fill="white">[Dynamic Title: Fastest Growing: EMEA +47.4%]</text>
+
+  <rect x="0" y="60" width="1280" height="50" fill="#F5F5F5" stroke="#E0E0E0"/>
+  <rect x="20" y="72" width="140" height="26" fill="white" stroke="#4C72B0"/>
+  <text x="30" y="90" font-size="12">Year Slicer</text>
+  <rect x="180" y="72" width="140" height="26" fill="white" stroke="#4C72B0"/>
+  <text x="190" y="90" font-size="12">Market Slicer</text>
+
+  <!-- Hero: Region YoY Growth -->
+  <rect x="20" y="130" width="1240" height="230" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="35" y="153" font-size="15" font-weight="bold">Region YoY Growth (REGIONAL-02) -- Hero Visual</text>
+  <text x="35" y="172" font-size="11" fill="#777">EMEA is the fastest-growing region (+47.4%) despite being a smaller market</text>
+  <rect x="60" y="200" width="60" height="130" fill="#2E7D32"/>
+  <rect x="140" y="215" width="60" height="115" fill="#2E7D32"/>
+  <rect x="220" y="230" width="60" height="100" fill="#2E7D32"/>
+  <rect x="300" y="250" width="60" height="80" fill="#2E7D32"/>
+  <rect x="1140" y="300" width="60" height="30" fill="#DD8452"/>
+  <text x="55" y="345" font-size="9">EMEA +47.4%</text>
+  <text x="1120" y="345" font-size="9">Caribbean +8.1%</text>
+
+  <!-- Row 2: 3 supporting visuals -->
+  <rect x="20" y="370" width="400" height="330" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="35" y="393" font-size="13" font-weight="bold">Revenue by Market &gt; Region (REGIONAL-01)</text>
+  <text x="35" y="412" font-size="10" fill="#777">Matrix / treemap -- scale context for growth %</text>
+  <rect x="40" y="430" width="170" height="90" fill="#4C72B0" opacity="0.85"/>
+  <text x="50" y="475" font-size="10" fill="white">EU-Central $1.72M</text>
+  <rect x="215" y="430" width="80" height="90" fill="#4C72B0" opacity="0.5"/>
+  <rect x="40" y="525" width="120" height="60" fill="#DD8452" opacity="0.85"/>
+  <rect x="165" y="525" width="90" height="60" fill="#DD8452" opacity="0.5"/>
+
+  <rect x="435" y="370" width="400" height="330" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="450" y="393" font-size="13" font-weight="bold">Region Margin vs. Company Avg (REGIONAL-05)</text>
+  <line x1="470" y1="480" x2="810" y2="480" stroke="#333" stroke-dasharray="4,3"/>
+  <text x="815" y="484" font-size="9">Avg: 11.61%</text>
+  <rect x="470" y="600" width="30" height="30" fill="#C62828"/>
+  <text x="460" y="645" font-size="8">SE Asia 2.0%</text>
+  <rect x="700" y="440" width="30" height="190" fill="#2E7D32"/>
+  <text x="690" y="645" font-size="8">Canada 26.6%</text>
+
+  <rect x="850" y="370" width="410" height="330" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="865" y="393" font-size="13" font-weight="bold">Top Customer per Region (REGIONAL-03)</text>
+  <text x="865" y="410" font-size="9" fill="#777">Drill-through to Customer Analysis</text>
+  <line x1="865" y1="422" x2="1240" y2="422" stroke="#ccc"/>
+  <text x="865" y="440" font-size="10">Central: Tamara Chand    $27,347.31</text>
+  <text x="865" y="460" font-size="10">LATAM-South: Sean Miller $23,779.43</text>
+  <text x="865" y="480" font-size="10">West (US): Raymond Buch  $14,345.28</text>
+</svg>
