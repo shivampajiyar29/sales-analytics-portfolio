@@ -43,7 +43,13 @@ DAX finalized in [`powerbi/dax/derived_measures.dax`](../../powerbi/dax/derived_
 | Measure | DAX | Used On | Status |
 |---|---|---|---|
 | `Executive Summary Title` | `"Revenue: " & FORMAT([Total Revenue], "$#,##0") & " | Margin: " & FORMAT([Profit Margin %], "0.0%")` | Page 1 title | 📝 Spec Finalized — see `pages/page1_executive_summary.md` |
-| `Sales Analysis Title` | `"Discount Cost (Est.): " & FORMAT([Estimated Discount Cost], "$#,##0")` | Page 2 title | 📋 Planned |
+| `Sales Analysis Title` | `"Discount Cost (Est.): " & FORMAT([Estimated Discount Cost], "$#,##0")` | Page 2 title | 📝 Spec Finalized — see `pages/page2_sales_analysis.md` |
+
+## Supporting Measures (page-specific, non-KPI)
+
+| Measure | DAX | Used On | Status |
+|---|---|---|---|
+| `Shipping Cost % of Revenue` | `DIVIDE(SUM(orders[shipping_cost]), [Total Revenue])` | Page 2, Shipping Cost chart | 📝 Spec Finalized — see `pages/page2_sales_analysis.md` |
 
 ## Tooltip-Specific Measures
 
