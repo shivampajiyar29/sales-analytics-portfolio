@@ -1,0 +1,45 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <rect x="0" y="0" width="1280" height="60" fill="#4C72B0"/>
+  <text x="20" y="38" font-size="22" fill="white" font-weight="bold">Product Analysis</text>
+  <text x="900" y="38" font-size="14" fill="white">[Dynamic Title: Technology Leads Margin]</text>
+
+  <rect x="0" y="60" width="1280" height="50" fill="#F5F5F5" stroke="#E0E0E0"/>
+  <rect x="20" y="72" width="140" height="26" fill="white" stroke="#4C72B0"/>
+  <text x="30" y="90" font-size="12">Year Slicer</text>
+  <rect x="180" y="72" width="140" height="26" fill="white" stroke="#4C72B0"/>
+  <text x="190" y="90" font-size="12">Category Slicer</text>
+
+  <!-- Visual 1: Category revenue+margin trend -->
+  <rect x="20" y="130" width="1240" height="270" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="35" y="153" font-size="15" font-weight="bold">Category Revenue &amp; Margin Trend by Year (EXEC-03)</text>
+  <text x="35" y="172" font-size="11" fill="#777">Technology leads margin every single year -- a persistent pattern, not a one-off</text>
+  <rect x="80" y="280" width="30" height="90" fill="#4C72B0"/>
+  <rect x="115" y="260" width="30" height="110" fill="#DD8452"/>
+  <rect x="150" y="270" width="30" height="100" fill="#55A868"/>
+  <rect x="260" y="250" width="30" height="120" fill="#4C72B0"/>
+  <rect x="295" y="235" width="30" height="135" fill="#DD8452"/>
+  <rect x="330" y="245" width="30" height="125" fill="#55A868"/>
+  <polyline points="95,250 275,220 460,195 645,175" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="3,2"/>
+  <text x="1000" y="200" font-size="10">■ Technology (top margin every year)</text>
+  <text x="1000" y="220" font-size="10">■ Furniture (weakest every year)</text>
+  <text x="1000" y="240" font-size="10">■ Office Supplies</text>
+
+  <!-- Visual 2: Sub-category revenue vs margin scatter -->
+  <rect x="20" y="410" width="1240" height="290" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="35" y="433" font-size="15" font-weight="bold">Sub-Category Revenue vs. Margin (new combination)</text>
+  <text x="35" y="452" font-size="11" fill="#777">Reveals Tables, Chairs &amp; Storage: large revenue, weak margin -- higher priority than small-revenue weak performers</text>
+  <line x1="80" y1="670" x2="1200" y2="670" stroke="#333"/>
+  <line x1="80" y1="450" x2="80" y2="670" stroke="#333"/>
+  <circle cx="900" cy="655" r="10" fill="#C62828"/>
+  <text x="915" y="659" font-size="10">Tables ($757K, -8.5%)</text>
+  <circle cx="1000" cy="590" r="9" fill="#DD8452"/>
+  <text x="1015" y="594" font-size="10">Chairs ($1.5M, 9.4%)</text>
+  <circle cx="750" cy="600" r="9" fill="#DD8452"/>
+  <text x="620" y="604" font-size="10">Storage ($1.1M, 9.6%)</text>
+  <circle cx="250" cy="490" r="7" fill="#2E7D32"/>
+  <text x="180" y="480" font-size="10">Paper ($244K, 24.2%)</text>
+  <text x="60" y="690" font-size="10">Total Revenue -&gt;</text>
+  <text x="30" y="460" font-size="10" transform="rotate(-90 30 460)">Margin %</text>
+</svg>
