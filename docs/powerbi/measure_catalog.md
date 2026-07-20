@@ -51,6 +51,7 @@ DAX finalized in [`powerbi/dax/derived_measures.dax`](../../powerbi/dax/derived_
 |---|---|---|---|
 | `Shipping Cost % of Revenue` | `DIVIDE(SUM(orders[shipping_cost]), [Total Revenue])` | Page 2, Shipping Cost chart | 📝 Spec Finalized — see `pages/page2_sales_analysis.md` |
 | `Company Avg Margin` | `CALCULATE([Profit Margin %], ALL(regions))` | Page 3, Region Margin reference line | 📝 Spec Finalized — see `pages/page3_regional_analysis.md` |
+| `Moving Avg Revenue (3M)` | `AVERAGEX(DATESINPERIOD('DateTable'[Date], LASTDATE('DateTable'[Date]), -3, MONTH), [Total Revenue])` | Page 6, Forecast hero chart | 📝 Spec Finalized — see `pages/page6_forecasting.md` |
 
 ## Tooltip-Specific Measures
 
