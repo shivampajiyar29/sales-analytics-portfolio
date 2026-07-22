@@ -1,0 +1,17 @@
+<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <rect width="360" height="640" fill="#FFFFFF" stroke="#999" stroke-width="3"/>
+  <rect x="0" y="0" width="360" height="40" fill="#4C72B0"/>
+  <text x="10" y="26" font-size="14" fill="white" font-weight="bold">KPI Tracking</text>
+
+  <rect x="10" y="50" width="340" height="180" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="20" y="70" font-size="11" font-weight="bold">AOV Trend (Hero)</text>
+  <rect x="30" y="130" width="300" height="20" fill="#E0E0E0" opacity="0.5"/>
+  <polyline points="40,140 120,145 200,138 280,142" fill="none" stroke="#4C72B0" stroke-width="2"/>
+
+  <rect x="10" y="240" width="340" height="180" fill="white" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="20" y="260" font-size="11" font-weight="bold">Margin Trend</text>
+  <rect x="30" y="360" width="300" height="20" fill="#E0E0E0" opacity="0.5"/>
+
+  <text x="20" y="450" font-size="9" fill="#777">Discount Cost chart DROPPED on mobile --</text>
+  <text x="20" y="463" font-size="9" fill="#777">see rationale in spec</text>
+</svg>
