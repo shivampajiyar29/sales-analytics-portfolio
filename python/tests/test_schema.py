@@ -23,15 +23,48 @@ Run with:
     pytest python/tests/test_schema.py -v
 """
 
+# import pytest
+# import sqlalchemy as sa
+
+# DB_URL = "postgresql+psycopg2://postgres:postgres@localhost:5432/sales_analytics"
+
+
+# @pytest.fixture(scope="module")
+# def engine():
+#     eng = sa.create_engine(DB_URL)
+#     yield eng
+#     eng.dispose()
+
+
+import os
+from pathlib import Path
+
 import pytest
 import sqlalchemy as sa
+from dotenv import load_dotenv
+from sqlalchemy.engine import URL
 
-DB_URL = "postgresql+psycopg2://postgres:postgres@localhost:5432/sales_analytics"
+ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(ROOT / ".env", override=True)
+
+DB_URL = URL.create(
+    drivername="postgresql+psycopg2",
+    username=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    host=os.getenv("DB_HOST"),
+    port=int(os.getenv("DB_PORT")),
+    database=os.getenv("DB_NAME"),
+    query={"sslmode": "require"},
+)
 
 
 @pytest.fixture(scope="module")
 def engine():
-    eng = sa.create_engine(DB_URL)
+    eng = sa.create_engine(
+        DB_URL,
+        pool_pre_ping=True,
+        connect_args={"connect_timeout": 15},
+    )
     yield eng
     eng.dispose()
 

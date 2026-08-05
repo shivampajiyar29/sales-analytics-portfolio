@@ -1,80 +1,90 @@
-# GlobalMart Sales & Business Analytics Project
+# GlobalMart Sales & Business Analytics Platform
 
-> End-to-end analytics engineering project: raw retail data → cleaned &
-> validated data → normalized PostgreSQL database → 30+ business SQL
-> queries → Python KPI/EDA layer → interactive Power BI dashboard.
+**An end-to-end analytics engineering project**: raw retail data →
+validated PostgreSQL data warehouse → 30 stakeholder-organized SQL
+queries → independently cross-validated Python KPIs → a fully
+specified 7-page Power BI dashboard — with every number checked
+against at least two other tools before being trusted.
 
-**Status:** 🚧 In active development — built incrementally, step by step.
+Built as if hired as the first analyst at a mid-size retailer with no
+single source of truth for sales performance. See
+[`docs/business_scenario.md`](docs/business_scenario.md) for the full
+scenario this project was built against.
+
+📄 **[One-page project summary (PDF)](docs/GlobalMart_Analytics_Project_Summary.pdf)** — a scannable recruiter-facing artifact, generated from [`python/scripts/generate_recruiter_summary.py`](python/scripts/generate_recruiter_summary.py).
 
 ---
 
 ## Table of Contents
-- [Business Scenario](docs/business_scenario.md)
-- [Architecture Overview](docs/architecture/pipeline_architecture.md)
-- [Data Quality Report](docs/data_quality_report.md) (raw data profiling & findings)
-- Data Cleaning & Validation — [`clean_data.py`](python/scripts/clean_data.py)
-- [Database Schema (ERD)](docs/architecture/erd.md), [Data Dictionary](docs/data_dictionary.md) & [Schema Classification](docs/architecture/schema_classification.md)
-- ETL Loading — [`load_to_postgres.py`](python/scripts/load_to_postgres.py) & [ETL Documentation](docs/etl_documentation.md)
-- [SQL Analysis](docs/sql_analysis/README.md) — 30 queries organized by stakeholder, with `EXPLAIN ANALYZE` performance notes and a [Query Catalog](docs/sql_analysis/query_catalog.md)
-- [Dashboard Mapping](docs/powerbi/dashboard_mapping.md) — every query mapped to a planned Power BI visual
-- [Dashboard Requirements](docs/dashboard_requirements.md), [Data Lineage](docs/data_lineage.md), [Metric Dependencies](docs/metric_dependencies.md), [Data Refresh Strategy](docs/data_refresh.md) & [DAX Validation Checklist](docs/dax_validation.md)
-- [Business Recommendations](docs/business_recommendations.md) — prioritized, with expected impact
-- [KPI Dictionary](docs/kpi_dictionary.md), [Validation Report](docs/validation_report.md) & [Python Performance Report](docs/python_performance_report.md)
-- Python EDA & KPIs — [`calculate_kpis.py`](python/scripts/calculate_kpis.py) & [`eda_visualizations.py`](python/scripts/eda_visualizations.py) (see [Visualization Guidelines](docs/visualization_guidelines.md))
-- Power BI Dashboard — [Design Principles](#dashboard-design-principles) below; all 7 pages specified: [Page 1 Executive Summary](docs/powerbi/pages/page1_executive_summary.md) ([Interactions](docs/powerbi/page1_interactions.md)/[Validation](docs/powerbi/page1_validation.md)), [Page 2 Sales Analysis](docs/powerbi/pages/page2_sales_analysis.md), [Page 3 Regional Analysis](docs/powerbi/pages/page3_regional_analysis.md), [Page 4 Product Analysis](docs/powerbi/pages/page4_product_analysis.md), [Page 5 Customer Analysis](docs/powerbi/pages/page5_customer_analysis.md), [Page 6 Forecasting](docs/powerbi/pages/page6_forecasting.md), [Page 7 KPI Tracking](docs/powerbi/pages/page7_kpi_tracking.md), [Accessibility Checklist](docs/powerbi/accessibility_checklist.md); model: [Part 1](docs/powerbi/step8_part1_data_model_build_guide.md)/[Part 2](docs/powerbi/step8_part2_base_measures_guide.md)/[Part 3](docs/powerbi/step8_part3_derived_measures_guide.md), [Relationships](docs/powerbi/data_model_relationships.md), [Measure Catalog](docs/powerbi/measure_catalog.md), [Best Practices](docs/powerbi/model_best_practices.md)
-- Setup & Reproduction Instructions *(coming in Step 10)*
-- Key Business Insights & Recommendations *(coming in Step 10)*
-- Interview Talking Points *(coming in Step 10)*
+
+- [Executive Summary](#executive-summary)
+- [Architecture Diagram](#architecture-diagram)
+- [Tech Stack](#tech-stack)
+- [Business Problem](#business-problem)
+- [Dataset](#dataset)
+- [Project Workflow](#project-workflow)
+- [SQL Analysis](#sql-analysis)
+- [Python Validation](#python-validation)
+- [Power BI Dashboard](#power-bi-dashboard)
+- [Business Insights](#business-insights)
+- [Recommendations](#recommendations)
+- [Dashboard Screenshots](#dashboard-screenshots)
+- [How to Run](#how-to-run)
+- [Project Structure](#project-structure)
+- [Key Design Decisions](#key-design-decisions)
+- [Testing & Validation](#testing--validation)
+- [Lessons Learned](#lessons-learned)
+- [Future Improvements](#future-improvements)
+- [Interview Talking Points](#interview-talking-points)
 
 ---
 
-## Dashboard Design Principles
+## Executive Summary
 
-The 7-page Power BI dashboard wasn't assembled by including every
-query from Step 6 as a visual — each page was built against four
-explicit principles, applied consistently and documented at every
-decision point across `docs/powerbi/pages/`:
+GlobalMart's leadership had no consistent source of truth for sales
+performance — different teams pulled different numbers from
+spreadsheets that never quite agreed. This project builds that source
+of truth from scratch: a cleaned, validated PostgreSQL data warehouse
+feeding 30 business-focused SQL queries, an independent Python KPI
+layer, and a 7-page Power BI dashboard — with **every KPI
+cross-validated across SQL, Python, and (per a documented,
+build-it-yourself specification) DAX**, not just computed once and
+trusted.
 
-**1. Reuse validated measures instead of duplicating logic.**
-12 core DAX measures (`docs/powerbi/measure_catalog.md`), built and
-validated once in Step 8, power the large majority of all 7 pages.
-Pages 4, 5, and 7 each introduced **zero new measures** — every
-visual on those three pages reuses `[Total Revenue]`,
-`[Profit Margin %]`, or another already-validated measure. Where a
-new measure genuinely was needed (`Company Avg Margin` on Page 3,
-`Moving Avg Revenue (3M)` on Page 6), it was built to **delegate to**
-an existing measure rather than re-deriving the underlying
-calculation independently — a new formula, never a second source of
-truth for the same number.
+**The single highest-impact finding:** orders discounted above 20%
+run a **−51.27% profit margin**, and the 30%+ discount bracket alone
+accounts for an estimated **$793,530 in lost profit in 2014** — more
+than half of total company profit that year. This became
+Recommendation #1 of 10 in [`docs/business_recommendations.md`](docs/business_recommendations.md).
 
-**2. Include only visuals that support a documented business
-recommendation.** Every visual across all 7 pages traces back to a
-specific finding in `docs/sql_analysis/` and a specific numbered
-recommendation in `docs/business_recommendations.md`. If a
-candidate visual didn't map to one, it didn't make the page — this
-is why, for example, Page 4 ships with only 2 visuals instead of the
-4 originally planned.
+**Status:** Steps 1–9 complete (data pipeline, database, 30 SQL
+queries, Python KPIs/EDA, and all 7 Power BI page specifications).
+Step 10 (this README + final polish) is the current step. The actual
+`.pbix` file requires Power BI Desktop, which can't run in this
+project's Linux development environment — see
+[How to Run](#how-to-run) for what that means concretely.
 
-**3. Remove visuals tagged `[Duplicate insight]`,
-`[Low actionability]`, or `[Tool limitation]`.** Roughly a dozen
-originally-planned visuals were cut across Pages 2–7, and every
-single cut is documented with one of these three tags plus a
-one-line reason — e.g. Order Priority (Page 2) and Segment
-Performance (Page 5) were both cut as `[Low actionability]` for the
-*same underlying reason* (margin doesn't meaningfully vary by that
-dimension), applied consistently rather than as one-off judgment
-calls; the original Product Analysis treemap was cut as
-`[Tool limitation]` after discovering Power BI's native Treemap can't
-color by a continuous measure.
+---
 
-**4. Keep business questions and evidence at the center of every
-page.** Each page spec opens with a **Business Summary** (Question →
-Key Findings → Recommendation) before any mention of chart types or
-DAX — the technical build follows from the business question, not
-the other way around. Every number quoted in every Business Summary
-was verified against the live database, Python, or SQL before being
-written down (see `docs/validation_report.md` and the per-page
-Validation Checklists), not assumed to be plausible.
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    A[Raw CSV<br/>51,290 rows] -->|profile_raw_data.py| B[Data Quality Report]
+    B -->|clean_data.py + Pandera| C[Cleaned CSV]
+    C -->|load_to_postgres.py<br/>ETL, transactional| D[(PostgreSQL<br/>star schema)]
+    D -->|30 SQL queries| E[SQL Analysis]
+    D -->|SQLAlchemy| F[Python KPIs & EDA]
+    D -->|Import mode| G[Power BI<br/>7 pages, 12 DAX measures]
+    E -.cross-validated against.-> F
+    F -.cross-validated against.-> G
+
+    style A fill:#f5f5f5,stroke:#999
+    style D fill:#e8f0fe,stroke:#4285f4
+    style G fill:#fef3e0,stroke:#f4b400
+```
+
+Full detail: [`docs/architecture/pipeline_architecture.md`](docs/architecture/pipeline_architecture.md) · [`docs/architecture/erd.md`](docs/architecture/erd.md) (database ERD) · [`docs/powerbi/data_model_relationships.md`](docs/powerbi/data_model_relationships.md) (Power BI model)
 
 ---
 
@@ -86,31 +96,320 @@ Validation Checklists), not assumed to be plausible.
 | Database | PostgreSQL, SQLAlchemy |
 | Analysis | SQL (joins, CTEs, window functions), Python (Matplotlib, Plotly) |
 | Reporting | Excel (OpenPyXL), Power BI Desktop |
-| Engineering Practices | Git, GitHub, pytest, .env config management |
+| Engineering Practices | Git, GitHub, pytest (41 tests), `.env` config management, CI-ready structure |
+
+---
+
+## Business Problem
+
+**GlobalMart** sells Furniture, Office Supplies, and Technology
+across 147 countries. Leadership, sales, regional managers, and
+marketing each track performance independently, with no shared,
+trusted numbers. This project answers each stakeholder's real
+question — see [`docs/business_scenario.md`](docs/business_scenario.md)
+for the full stakeholder table (CEO, VP Sales, Regional Managers,
+Marketing, Operations/Logistics, Finance) and the specific questions
+this project was built to answer for each.
+
+---
+
+## Dataset
+
+The **Global Superstore** dataset — 51,290 order line items,
+2011–2014, 147 countries, verified against multiple independent
+public sources before use. Two real data quality issues were found
+and documented before any analysis began — see
+[`docs/data_quality_report.md`](docs/data_quality_report.md) for the
+full profiling writeup, including a date-format bug and a
+duplicated-key issue that directly shaped the database schema design.
+
+**Notably, this dataset has no reliable Returns data** — rather than
+fabricate it, Returns was explicitly excluded from this project's
+scope (`docs/data_quality_report.md`, Finding 8).
+
+---
+
+## Project Workflow
+
+Built incrementally over 10 steps, each validated before moving to
+the next:
+
+| Step | What | Key Artifact |
+|---|---|---|
+| 1–2 | Project setup, dataset acquisition, raw data profiling | [`data_quality_report.md`](docs/data_quality_report.md) |
+| 3 | Data cleaning & Pandera validation | [`clean_data.py`](python/scripts/clean_data.py) |
+| 4 | Normalized PostgreSQL star schema | [`erd.md`](docs/architecture/erd.md), [`schema_classification.md`](docs/architecture/schema_classification.md) |
+| 5 | Transactional ETL load | [`etl_documentation.md`](docs/etl_documentation.md) |
+| 6 | 30 SQL queries by stakeholder | [`sql_analysis/README.md`](docs/sql_analysis/README.md) |
+| 7 | Python KPIs, EDA, cross-validation | [`validation_report.md`](docs/validation_report.md) |
+| 8 | Power BI data model + 12 DAX measures | [`measure_catalog.md`](docs/powerbi/measure_catalog.md) |
+| 9 | 7-page dashboard specification | [`dashboard_mapping.md`](docs/powerbi/dashboard_mapping.md) |
+| 10 | This README + final polish | — |
+
+---
+
+## SQL Analysis
+
+**30 queries**, organized by **stakeholder** (Executive, Sales,
+Regional, Customer, Operations/Finance) rather than by SQL feature —
+each with a Business Question, the SQL, a plain-language Explanation,
+real Output run against the live database, and a Business Insight.
+3 advanced queries include `EXPLAIN ANALYZE` execution-plan
+walkthroughs.
+
+- [Full index, all 30 queries](docs/sql_analysis/README.md)
+- [Query Catalog](docs/sql_analysis/query_catalog.md) — difficulty, concepts, **measured** execution time (avg 58ms) for every query
+- [Query Performance Notes](docs/sql_analysis/query_performance_notes.md) — `EXPLAIN ANALYZE` deep dives
+
+---
+
+## Python Validation
+
+Every KPI is **independently re-derived in Pandas** — not copied from
+SQL results — reading from the same PostgreSQL database. All 5
+cross-validated KPIs matched SQL exactly, including a subtle edge
+case both implementations handled identically (2011's YoY growth
+correctly returns undefined/blank, not 0%).
+
+- [KPI Dictionary](docs/kpi_dictionary.md) — exact formula for every metric
+- [Validation Report](docs/validation_report.md) — the actual side-by-side SQL vs. Python comparison
+- [Python Performance Report](docs/python_performance_report.md) — measured execution time/memory; found database I/O, not computation, is the real bottleneck (56% of runtime)
+- [`calculate_kpis.py`](python/scripts/calculate_kpis.py) · [`eda_visualizations.py`](python/scripts/eda_visualizations.py)
+
+---
+
+## Power BI Dashboard
+
+**7 pages, fully specified** (wireframes, exact visuals, DAX,
+interactions, conditional formatting, tooltips, mobile layout, and a
+validation checklist for every page) — see
+[Dashboard Design Principles](#key-design-decisions) below for the
+philosophy behind what made the final cut.
+
+| Page | Business Question | Spec |
+|---|---|---|
+| 1. Executive Summary | Are we growing, and where does profit come from? | [spec](docs/powerbi/pages/page1_executive_summary.md) |
+| 2. Sales Analysis | Which discounts/shipping choices hurt profitability? | [spec](docs/powerbi/pages/page2_sales_analysis.md) |
+| 3. Regional Analysis | Where should regional investment focus? | [spec](docs/powerbi/pages/page3_regional_analysis.md) |
+| 4. Product Analysis | Which categories/sub-categories need attention? | [spec](docs/powerbi/pages/page4_product_analysis.md) |
+| 5. Customer Analysis | Does high revenue mean high value? (No.) | [spec](docs/powerbi/pages/page5_customer_analysis.md) |
+| 6. Forecasting | What does the trend suggest for planning? | [spec](docs/powerbi/pages/page6_forecasting.md) |
+| 7. KPI Tracking | Are unit economics stable over time? | [spec](docs/powerbi/pages/page7_kpi_tracking.md) |
+
+Model & measures: [Data Model Relationships](docs/powerbi/data_model_relationships.md) · [Measure Catalog](docs/powerbi/measure_catalog.md) (12 core + 4 page-specific measures) · [Model Best Practices](docs/powerbi/model_best_practices.md) · [DAX Validation Checklist](docs/dax_validation.md) · [Accessibility Checklist](docs/powerbi/accessibility_checklist.md)
+
+---
+
+## Business Insights
+
+1. **Discounting above 20% destroys profit.** The 30%+ discount
+   bracket runs a −51.27% margin — a $793,530 loss in 2014 alone.
+2. **Revenue doesn't equal value.** Two of the top-20 customers by
+   lifetime revenue (Sean Miller, Becky Martin) are actually
+   unprofitable once margin is considered.
+3. **Growth came from volume, not spend.** Average Order Value stayed
+   flat (~$500) across 4 years and every segment while revenue nearly
+   doubled — entirely from more orders, not bigger ones.
+4. **Product concentration is real and measurable.** The top 10% of
+   products (378 of 3,788) generate 50.73% of total revenue — verified
+   directly against the database, not assumed.
+5. **EMEA is the fastest-growing region** (+47.42% YoY) despite being
+   one of the smaller markets — an easy-to-miss opportunity if only
+   absolute revenue is tracked.
+6. **Southeast Asia combines meaningful revenue with the weakest
+   margin in the company** (2.02% vs. 11.61% company average) — a
+   specific, actionable red flag, not general underperformance.
+
+Full detail with SQL/Python sources for every claim: [`docs/sql_analysis/README.md`](docs/sql_analysis/README.md)
+
+---
+
+## Recommendations
+
+10 prioritized recommendations, each tracing to a specific query and
+carrying an explicit expected-impact estimate — full detail in
+[`docs/business_recommendations.md`](docs/business_recommendations.md).
+
+| Priority | Recommendation | Expected Impact |
+|---|---|---|
+| High | Cap discounts at 20% | ~$793K/yr recoverable |
+| High | Review Tables sub-category pricing | Eliminate ~$64K annual loss |
+| High | Margin-based (not revenue-based) customer tiering | Prevents unprofitable "VIP" treatment |
+| Medium | Invest in EMEA while growth is strong | Compounding growth capture |
+| Medium | Operational review of Southeast Asia economics | Margin recovery on $884K base |
+
+---
+
+## Dashboard Screenshots
+
+*(Screenshots require the `.pbix` to be built in Power BI Desktop —
+see [`docs/screenshots/SCREENSHOTS_NEEDED.md`](docs/screenshots/SCREENSHOTS_NEEDED.md)
+for the exact capture checklist. Once added, they'll render below
+automatically.)*
+
+| | |
+|---|---|
+| ![Dashboard Home](docs/screenshots/01_dashboard_home.png) Dashboard Home | ![Data Model](docs/screenshots/02_data_model.png) Data Model |
+| ![Power Query](docs/screenshots/03_power_query.png) Power Query | ![KPI Cards](docs/screenshots/04_kpi_cards.png) KPI Cards |
+| ![Scatter Plot](docs/screenshots/05_scatter_plot.png) Scatter Plot | ![Forecast Page](docs/screenshots/06_forecast_page.png) Forecast Page |
+| ![Mobile Layout](docs/screenshots/07_mobile_layout.png) Mobile Layout | ![Drill-Through](docs/screenshots/08_drill_through.png) Drill-Through |
+| ![Tooltip Example](docs/screenshots/09_tooltip_example.png) Tooltip Example | |
+
+---
+
+## How to Run
+
+```bash
+# 1. Clone and set up the environment
+git clone <repo-url> && cd sales-analytics-portfolio
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+
+# 2. Configure database credentials
+cp .env.example .env   # edit with your local PostgreSQL credentials
+
+# 3. Create the database and schema
+createdb sales_analytics
+psql -d sales_analytics -f sql/schema/01_create_tables.sql
+psql -d sales_analytics -f sql/schema/02_create_indexes.sql
+
+# 4. Run the entire pipeline with one command
+python python/scripts/run_pipeline.py
+# Cleans data -> loads PostgreSQL -> calculates KPIs -> generates charts
+# Completes in ~37 seconds; every stage's own validation gate still applies
+
+# 5. Run the test suite
+pytest python/tests/    # 41 tests
+
+# 6. Explore the 30 SQL queries directly
+psql -d sales_analytics -f sql/queries/01_executive/executive_queries.sql
+
+# 7. Build the Power BI dashboard
+# Power BI Desktop is Windows/Mac GUI software and can't run in this
+# project's dev environment -- follow docs/powerbi/step8_part1_data_model_build_guide.md
+# through step8_part3, then docs/powerbi/pages/page1..page7 in order.
+```
+
+---
 
 ## Project Structure
 
 ```
 sales-analytics-portfolio/
-├── config/                # DB connection config helpers
+├── config/                # DB connection config (reads .env)
 ├── data/
-│   ├── raw/                # Original source data (untouched)
-│   ├── processed/          # Cleaned, analysis-ready data
-│   └── exports/             # KPI tables, Excel reports
+│   ├── raw/                 # Original source data (untouched)
+│   ├── processed/           # Cleaned, analysis-ready data
+│   └── exports/              # KPI Excel workbook, charts (PNG/HTML)
 ├── sql/
-│   ├── schema/              # DDL: table creation, constraints, indexes
-│   └── queries/             # 30+ business analysis queries
+│   ├── schema/                # DDL: tables, indexes
+│   └── queries/                # 30 queries, organized by stakeholder
 ├── python/
-│   ├── scripts/             # Production cleaning/loading/KPI modules
-│   ├── notebooks/           # EDA notebooks
-│   └── tests/                # pytest unit tests
-├── powerbi/                 # .pbix dashboard file
+│   ├── scripts/                 # Cleaning, ETL, KPIs, EDA, benchmarking, orchestration
+│   ├── utils/                    # Shared: chart export, contrast checker
+│   └── tests/                     # 41 tests
+├── powerbi/
+│   ├── power_query/                # M scripts for data import
+│   └── dax/                         # Base + derived measure libraries
 ├── docs/
-│   ├── business_scenario.md
-│   ├── architecture/         # Pipeline & ERD diagrams
-│   └── screenshots/           # Dashboard screenshots
-└── logs/                      # Pipeline run logs
+│   ├── business_scenario.md, business_recommendations.md
+│   ├── data_quality_report.md, data_dictionary.md, data_lineage.md
+│   ├── kpi_dictionary.md, validation_report.md, python_performance_report.md
+│   ├── lessons_learned.md, future_improvements.md, interview_talking_points.md
+│   ├── architecture/                 # ERD, pipeline diagrams, schema classification
+│   ├── sql_analysis/                  # All 30 queries, catalog, performance notes
+│   ├── powerbi/                        # Page specs, wireframes, build guides
+│   └── screenshots/                     # Dashboard screenshots (see checklist)
+└── README.md                              # This file
 ```
 
-*(This README will be fully expanded in the final project step with
-screenshots, architecture diagrams, setup instructions, and insights.)*
+---
+
+## Key Design Decisions
+
+The database is a **hybrid**: a star-schema topology (one fact table,
+three dimensions) built from individually normalized tables — full
+reasoning in [`docs/architecture/schema_classification.md`](docs/architecture/schema_classification.md).
+Two surrogate keys exist specifically because testing the real data
+proved the natural key alternative wasn't reliable (`product_id`
+reused across 457 products; `country` doesn't uniquely determine
+`region`/`market`) — decisions justified by evidence, documented in
+[`docs/data_quality_report.md`](docs/data_quality_report.md).
+
+**Dashboard Design Principles** (the philosophy behind all 7 Power BI
+pages):
+
+1. **Reuse validated measures instead of duplicating logic.** 12 core
+   DAX measures power the majority of all 7 pages — Pages 4, 5, and 7
+   needed **zero new measures**. Where a new measure was genuinely
+   needed, it was built to delegate to an existing one rather than
+   re-deriving the calculation independently.
+2. **Include only visuals that support a documented business
+   recommendation.** Every visual traces to a specific finding in
+   `docs/sql_analysis/` and a numbered recommendation in
+   `docs/business_recommendations.md`.
+3. **Remove visuals tagged `[Duplicate insight]`, `[Low
+   actionability]`, or `[Tool limitation]`.** Roughly a dozen
+   originally-planned visuals were cut across Pages 2–7, each with a
+   one-line documented reason — e.g., Order Priority (Page 2) and
+   Segment Performance (Page 5) were both cut for the *same*
+   underlying reason (margin doesn't meaningfully vary by that
+   dimension), applied consistently rather than as one-off calls.
+4. **Keep business questions and evidence at the center of every
+   page.** Each page spec opens with a Business Summary (Question →
+   Findings → Recommendation) before any chart type or DAX is
+   discussed — every quoted number was verified against the live
+   database before being written down.
+
+---
+
+## Testing & Validation
+
+**41 automated tests** (`pytest python/tests/`) covering: date-format
+regression, cleaning pipeline edge cases, live-database schema
+constraints (foreign keys, CHECK constraints actually rejecting bad
+data), ETL transaction rollback (deliberately forced, not just
+assumed to work), KPI formula edge cases (profit margin must use
+summed ratios, not averaged ratios; YoY growth must be undefined, not
+zero, in its first period), chart export, and WCAG contrast ratios.
+
+Beyond automated tests: [`docs/validation_report.md`](docs/validation_report.md)
+(SQL vs. Python, 100% agreement) and [`docs/dax_validation.md`](docs/dax_validation.md)
+(a 15-row checklist for manually confirming DAX measures match once
+built in Power BI Desktop).
+
+---
+
+## Lessons Learned
+
+Real bugs, real decisions — not generic takeaways. Highlights: a date
+format assumption caught only because profiling ran before cleaning;
+an ETL bug (product names with embedded quotes corrupted by a
+`COPY` format mismatch) caught by the pipeline's own validation gate;
+choosing to remove Returns from scope entirely rather than generate
+even clearly-labeled synthetic data.
+
+Full writeup: [`docs/lessons_learned.md`](docs/lessons_learned.md)
+
+---
+
+## Future Improvements
+
+Prioritized and honest about why each item isn't done yet: real
+Returns data integration, A/B testing the discount-cap recommendation
+before full rollout, automating the DAX validation checklist, a
+predictive (not just historical) CLV model, and CI/CD for the test
+suite.
+
+Full roadmap: [`docs/future_improvements.md`](docs/future_improvements.md)
+
+---
+
+## Interview Talking Points
+
+A spoken 5-minute walkthrough script — business problem, architecture,
+one key technical decision worth going deep on, validation strategy,
+business insights, and what I'd improve next — plus anticipated
+follow-up questions with prepared answers.
+
+Full script: [`docs/interview_talking_points.md`](docs/interview_talking_points.md)
