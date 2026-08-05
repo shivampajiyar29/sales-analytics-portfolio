@@ -413,3 +413,15 @@ business insights, and what I'd improve next — plus anticipated
 follow-up questions with prepared answers.
 
 Full script: [`docs/interview_talking_points.md`](docs/interview_talking_points.md)
+
+
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?logo=postgresql)
+
+![Power%20BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow?logo=powerbi)
+
+![SQL](https://img.shields.io/badge/SQL-30%20Queries-green)
+
+![Pytest](https://img.shields.io/badge/pytest-41%20Tests-success)
+![Pytest](https://img.shields.io/badge/pytest-41%20Tests-success)
