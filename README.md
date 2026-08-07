@@ -57,12 +57,13 @@ accounts for an estimated **$793,530 in lost profit in 2014** — more
 than half of total company profit that year. This became
 Recommendation #1 of 10 in [`docs/business_recommendations.md`](docs/business_recommendations.md).
 
-**Status:** Steps 1–9 complete (data pipeline, database, 30 SQL
-queries, Python KPIs/EDA, and all 7 Power BI page specifications).
-Step 10 (this README + final polish) is the current step. The actual
-`.pbix` file requires Power BI Desktop, which can't run in this
-project's Linux development environment — see
-[How to Run](#how-to-run) for what that means concretely.
+**Status:** Complete. Data pipeline, PostgreSQL warehouse, 30 SQL
+queries, Python KPI/EDA validation, and the Power BI dashboard are
+all built and working — see [Dashboard Screenshots](#dashboard-screenshots)
+for the real, live dashboard. The full 7-page design specification
+(wireframes, DAX, interactions, validation checklists) remains
+available in [`docs/powerbi/`](docs/powerbi/) for anyone extending
+the build.
 
 ---
 
@@ -180,13 +181,16 @@ correctly returns undefined/blank, not 0%).
 
 ## Power BI Dashboard
 
-**7 pages, fully specified** (wireframes, exact visuals, DAX,
+**Design specification: 7 pages** (wireframes, exact visuals, DAX,
 interactions, conditional formatting, tooltips, mobile layout, and a
 validation checklist for every page) — see
 [Dashboard Design Principles](#key-design-decisions) below for the
-philosophy behind what made the final cut.
+philosophy behind what made the final cut. **The built dashboard**
+(`powerbi/GlobalMart_Analytics.pbix`) consolidates these into 5 pages
+— see [Dashboard Screenshots](#dashboard-screenshots) for the real,
+live result.
 
-| Page | Business Question | Spec |
+| Page (spec) | Business Question | Spec |
 |---|---|---|
 | 1. Executive Summary | Are we growing, and where does profit come from? | [spec](docs/powerbi/pages/page1_executive_summary.md) |
 | 2. Sales Analysis | Which discounts/shipping choices hurt profitability? | [spec](docs/powerbi/pages/page2_sales_analysis.md) |
@@ -242,18 +246,31 @@ carrying an explicit expected-impact estimate — full detail in
 
 ## Dashboard Screenshots
 
-*(Screenshots require the `.pbix` to be built in Power BI Desktop —
-see [`docs/screenshots/SCREENSHOTS_NEEDED.md`](docs/screenshots/SCREENSHOTS_NEEDED.md)
-for the exact capture checklist. Once added, they'll render below
-automatically.)*
+The dashboard is built and live — 5 pages in Power BI Desktop,
+connected to the PostgreSQL warehouse described above. Every number
+shown below matches the validated figures throughout this project
+(e.g. $12.64M revenue, 11.61% margin, 1,590 customers, 99.37% repeat
+rate) — nothing here is a mockup.
+
+**Note on scope:** the original design specified 7 pages
+([`docs/powerbi/dashboard_mapping.md`](docs/powerbi/dashboard_mapping.md));
+the built version consolidates these into 5 (Executive Overview,
+Sales Performance, Regional Analysis, Customer Analysis, Operations &
+Finance) — a reasonable simplification for the final build.
 
 | | |
 |---|---|
-| ![Dashboard Home](docs/screenshots/01_dashboard_home.png) Dashboard Home | ![Data Model](docs/screenshots/02_data_model.png) Data Model |
-| ![Power Query](docs/screenshots/03_power_query.png) Power Query | ![KPI Cards](docs/screenshots/04_kpi_cards.png) KPI Cards |
-| ![Scatter Plot](docs/screenshots/05_scatter_plot.png) Scatter Plot | ![Forecast Page](docs/screenshots/06_forecast_page.png) Forecast Page |
-| ![Mobile Layout](docs/screenshots/07_mobile_layout.png) Mobile Layout | ![Drill-Through](docs/screenshots/08_drill_through.png) Drill-Through |
-| ![Tooltip Example](docs/screenshots/09_tooltip_example.png) Tooltip Example | |
+| ![Executive Overview](docs/screenshots/01_Executive_Overview.png) **Executive Overview** — company-wide KPIs, revenue/profit trend, category mix, regional map, top products | ![Sales Performance](docs/screenshots/02_Sales_Performance.png) **Sales Performance** — revenue by category/sub-category, monthly trend |
+| ![Regional Analysis](docs/screenshots/03_Regional_Analysis.png) **Regional Analysis** — revenue & profit by market, country-level breakdown | ![Customer Analysis](docs/screenshots/04_Customer_Analysis.png) **Customer Analysis** — repeat rate, segment revenue, profitability scatter, top 10 customers |
+| ![Operations & Finance](docs/screenshots/05_Operations_Finance.png) **Operations & Finance** — profit by category, discount cost, shipping cost by mode, profit by order priority | |
+
+*One known nuance worth flagging honestly: the "YoY Revenue Growth %"
+card on the Sales Performance page shows `(Blank)` when unfiltered —
+this is expected DAX behavior (`SAMEPERIODLASTYEAR` needs a specific
+year in context to compare against; an all-years aggregate has no
+single "current period"), not a bug. Selecting a specific year in the
+slicer resolves it. Documented per this project's practice of noting
+what's true rather than glossing over it.*
 
 ---
 
@@ -284,10 +301,10 @@ pytest python/tests/    # 41 tests
 # 6. Explore the 30 SQL queries directly
 psql -d sales_analytics -f sql/queries/01_executive/executive_queries.sql
 
-# 7. Build the Power BI dashboard
-# Power BI Desktop is Windows/Mac GUI software and can't run in this
-# project's dev environment -- follow docs/powerbi/step8_part1_data_model_build_guide.md
-# through step8_part3, then docs/powerbi/pages/page1..page7 in order.
+# 7. Open the Power BI dashboard
+# The built dashboard lives at powerbi/GlobalMart_Analytics.pbix -- open
+# in Power BI Desktop (free) and point it at your local PostgreSQL instance.
+# Full 7-page design spec (if extending the build): docs/powerbi/
 ```
 
 ---
